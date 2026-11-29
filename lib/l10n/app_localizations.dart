@@ -637,6 +637,336 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تسجيل الخروج'**
   String get more_sign_out;
+
+  /// No description provided for @testing_section_counters.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام الوحدة'**
+  String get testing_section_counters;
+
+  /// No description provided for @testing_cases.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالات الاختبار'**
+  String get testing_cases;
+
+  /// No description provided for @testing_cases_total.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الحالات'**
+  String get testing_cases_total;
+
+  /// No description provided for @testing_case_state_written.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتوبة'**
+  String get testing_case_state_written;
+
+  /// No description provided for @testing_case_state_gap.
+  ///
+  /// In ar, this message translates to:
+  /// **'فجوة'**
+  String get testing_case_state_gap;
+
+  /// No description provided for @testing_kind_automated.
+  ///
+  /// In ar, this message translates to:
+  /// **'آلية'**
+  String get testing_kind_automated;
+
+  /// No description provided for @testing_kind_automated_local.
+  ///
+  /// In ar, this message translates to:
+  /// **'آلية محلية'**
+  String get testing_kind_automated_local;
+
+  /// No description provided for @testing_kind_manual.
+  ///
+  /// In ar, this message translates to:
+  /// **'يدوية'**
+  String get testing_kind_manual;
+
+  /// No description provided for @testing_kind_governance.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوكمة'**
+  String get testing_kind_governance;
+
+  /// No description provided for @testing_results.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج'**
+  String get testing_results;
+
+  /// No description provided for @testing_results_total.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي النتائج'**
+  String get testing_results_total;
+
+  /// No description provided for @testing_result_pass.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناجحة'**
+  String get testing_result_pass;
+
+  /// No description provided for @testing_result_fail.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاشلة'**
+  String get testing_result_fail;
+
+  /// No description provided for @testing_result_blocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'متعذّرة'**
+  String get testing_result_blocked;
+
+  /// No description provided for @testing_result_partial.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزئية'**
+  String get testing_result_partial;
+
+  /// No description provided for @testing_result_skipped.
+  ///
+  /// In ar, this message translates to:
+  /// **'متخطّاة'**
+  String get testing_result_skipped;
+
+  /// No description provided for @testing_pass_rate.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة النجاح'**
+  String get testing_pass_rate;
+
+  /// No description provided for @testing_runs.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشغيلات'**
+  String get testing_runs;
+
+  /// No description provided for @testing_latest_runs.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحدث التشغيلات'**
+  String get testing_latest_runs;
+
+  /// No description provided for @testing_defects.
+  ///
+  /// In ar, this message translates to:
+  /// **'العيوب'**
+  String get testing_defects;
+
+  /// No description provided for @testing_defects_open.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيوب مفتوحة'**
+  String get testing_defects_open;
+
+  /// No description provided for @testing_defect_status_open.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get testing_defect_status_open;
+
+  /// No description provided for @testing_defect_status_fixed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُصلح'**
+  String get testing_defect_status_fixed;
+
+  /// No description provided for @testing_defect_status_retested.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُعيد اختباره'**
+  String get testing_defect_status_retested;
+
+  /// No description provided for @testing_defect_status_accepted_risk.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخاطرة مقبولة'**
+  String get testing_defect_status_accepted_risk;
+
+  /// No description provided for @testing_severity_high.
+  ///
+  /// In ar, this message translates to:
+  /// **'عالية'**
+  String get testing_severity_high;
+
+  /// No description provided for @testing_severity_medium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get testing_severity_medium;
+
+  /// No description provided for @testing_severity_low.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفضة'**
+  String get testing_severity_low;
+
+  /// No description provided for @testing_testers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المختبرون'**
+  String get testing_testers;
+
+  /// No description provided for @testing_view_all.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get testing_view_all;
+
+  /// No description provided for @testing_filter_all.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get testing_filter_all;
+
+  /// No description provided for @testing_search_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بعنوان الحالة…'**
+  String get testing_search_hint;
+
+  /// No description provided for @testing_cases_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا حالات مطابقة'**
+  String get testing_cases_empty;
+
+  /// No description provided for @testing_runs_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تشغيلات مسجلة'**
+  String get testing_runs_empty;
+
+  /// No description provided for @testing_results_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج مسجلة'**
+  String get testing_results_empty;
+
+  /// No description provided for @testing_defects_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا عيوب مطابقة'**
+  String get testing_defects_empty;
+
+  /// No description provided for @testing_testers_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مختبرين مسجلين'**
+  String get testing_testers_empty;
+
+  /// No description provided for @testing_load_more.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get testing_load_more;
+
+  /// No description provided for @testing_case_not_found.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالة غير موجودة'**
+  String get testing_case_not_found;
+
+  /// No description provided for @testing_run_not_found.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشغيلة غير موجودة'**
+  String get testing_run_not_found;
+
+  /// No description provided for @testing_defect_not_found.
+  ///
+  /// In ar, this message translates to:
+  /// **'العيب غير موجود'**
+  String get testing_defect_not_found;
+
+  /// No description provided for @testing_case_results.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج الحالة'**
+  String get testing_case_results;
+
+  /// No description provided for @testing_run_results.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج التشغيلة'**
+  String get testing_run_results;
+
+  /// No description provided for @testing_module.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة: {value}'**
+  String testing_module(Object value);
+
+  /// No description provided for @testing_environment.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيئة: {value}'**
+  String testing_environment(Object value);
+
+  /// No description provided for @testing_executor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنفّذ: {value}'**
+  String testing_executor(Object value);
+
+  /// No description provided for @testing_build.
+  ///
+  /// In ar, this message translates to:
+  /// **'البناء: {value}'**
+  String testing_build(Object value);
+
+  /// No description provided for @testing_project.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع: {value}'**
+  String testing_project(Object value);
+
+  /// No description provided for @testing_source.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {value}'**
+  String testing_source(Object value);
+
+  /// No description provided for @testing_case_ref.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالة: {value}'**
+  String testing_case_ref(Object value);
+
+  /// No description provided for @testing_opened.
+  ///
+  /// In ar, this message translates to:
+  /// **'فُتح: {value}'**
+  String testing_opened(Object value);
+
+  /// No description provided for @testing_closed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُغلق: {value}'**
+  String testing_closed(Object value);
+
+  /// No description provided for @testing_evidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدليل'**
+  String get testing_evidence;
+
+  /// No description provided for @testing_active.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get testing_active;
+
+  /// No description provided for @testing_inactive.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير نشط'**
+  String get testing_inactive;
 }
 
 class _AppLocalizationsDelegate

@@ -292,4 +292,187 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get more_sign_out => 'تسجيل الخروج';
+
+  @override
+  String get testing_section_counters => 'أرقام الوحدة';
+
+  @override
+  String get testing_cases => 'حالات الاختبار';
+
+  @override
+  String get testing_cases_total => 'إجمالي الحالات';
+
+  @override
+  String get testing_case_state_written => 'مكتوبة';
+
+  @override
+  String get testing_case_state_gap => 'فجوة';
+
+  @override
+  String get testing_kind_automated => 'آلية';
+
+  @override
+  String get testing_kind_automated_local => 'آلية محلية';
+
+  @override
+  String get testing_kind_manual => 'يدوية';
+
+  @override
+  String get testing_kind_governance => 'حوكمة';
+
+  @override
+  String get testing_results => 'النتائج';
+
+  @override
+  String get testing_results_total => 'إجمالي النتائج';
+
+  @override
+  String get testing_result_pass => 'ناجحة';
+
+  @override
+  String get testing_result_fail => 'فاشلة';
+
+  @override
+  String get testing_result_blocked => 'متعذّرة';
+
+  @override
+  String get testing_result_partial => 'جزئية';
+
+  @override
+  String get testing_result_skipped => 'متخطّاة';
+
+  @override
+  String get testing_pass_rate => 'نسبة النجاح';
+
+  @override
+  String get testing_runs => 'التشغيلات';
+
+  @override
+  String get testing_latest_runs => 'أحدث التشغيلات';
+
+  @override
+  String get testing_defects => 'العيوب';
+
+  @override
+  String get testing_defects_open => 'عيوب مفتوحة';
+
+  @override
+  String get testing_defect_status_open => 'مفتوح';
+
+  @override
+  String get testing_defect_status_fixed => 'أُصلح';
+
+  @override
+  String get testing_defect_status_retested => 'أُعيد اختباره';
+
+  @override
+  String get testing_defect_status_accepted_risk => 'مخاطرة مقبولة';
+
+  @override
+  String get testing_severity_high => 'عالية';
+
+  @override
+  String get testing_severity_medium => 'متوسطة';
+
+  @override
+  String get testing_severity_low => 'منخفضة';
+
+  @override
+  String get testing_testers => 'المختبرون';
+
+  @override
+  String get testing_view_all => 'عرض الكل';
+
+  @override
+  String get testing_filter_all => 'الكل';
+
+  @override
+  String get testing_search_hint => 'ابحث بعنوان الحالة…';
+
+  @override
+  String get testing_cases_empty => 'لا حالات مطابقة';
+
+  @override
+  String get testing_runs_empty => 'لا تشغيلات مسجلة';
+
+  @override
+  String get testing_results_empty => 'لا نتائج مسجلة';
+
+  @override
+  String get testing_defects_empty => 'لا عيوب مطابقة';
+
+  @override
+  String get testing_testers_empty => 'لا مختبرين مسجلين';
+
+  @override
+  String get testing_load_more => 'عرض المزيد';
+
+  @override
+  String get testing_case_not_found => 'الحالة غير موجودة';
+
+  @override
+  String get testing_run_not_found => 'التشغيلة غير موجودة';
+
+  @override
+  String get testing_defect_not_found => 'العيب غير موجود';
+
+  @override
+  String get testing_case_results => 'نتائج الحالة';
+
+  @override
+  String get testing_run_results => 'نتائج التشغيلة';
+
+  @override
+  String testing_module(Object value) {
+    return 'الوحدة: $value';
+  }
+
+  @override
+  String testing_environment(Object value) {
+    return 'البيئة: $value';
+  }
+
+  @override
+  String testing_executor(Object value) {
+    return 'المنفّذ: $value';
+  }
+
+  @override
+  String testing_build(Object value) {
+    return 'البناء: $value';
+  }
+
+  @override
+  String testing_project(Object value) {
+    return 'المشروع: $value';
+  }
+
+  @override
+  String testing_source(Object value) {
+    return 'المصدر: $value';
+  }
+
+  @override
+  String testing_case_ref(Object value) {
+    return 'الحالة: $value';
+  }
+
+  @override
+  String testing_opened(Object value) {
+    return 'فُتح: $value';
+  }
+
+  @override
+  String testing_closed(Object value) {
+    return 'أُغلق: $value';
+  }
+
+  @override
+  String get testing_evidence => 'الدليل';
+
+  @override
+  String get testing_active => 'نشط';
+
+  @override
+  String get testing_inactive => 'غير نشط';
 }

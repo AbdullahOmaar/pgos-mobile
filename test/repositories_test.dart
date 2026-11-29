@@ -10,6 +10,8 @@ import 'package:pgos/core/error/app_error.dart';
 import 'package:pgos/core/error/supabase_error_mapper.dart';
 import 'package:pgos/features/issues/data/issues_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
+import 'package:pgos/features/testing/data/testing_repository.dart';
+import 'package:pgos/features/testing/domain/models/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// خدمة وهمية في الذاكرة — تحاكي PostgREST (range + eq + ilike).
@@ -77,6 +79,22 @@ class MemorySupabaseService implements SupabaseService {
   }
 
   @override
+  Future<int> count(
+    String table, {
+    Map<String, Object?> filters = const <String, Object?>{},
+  }) async {
+    if (failure != null) throw failure!;
+    var rows = List<Map<String, dynamic>>.from(
+        rowsByTable[table] ?? const <Map<String, dynamic>>[],);
+    for (final entry in filters.entries) {
+      final value = entry.value;
+      if (value == null) continue;
+      rows = rows.where((r) => r[entry.key] == value).toList();
+    }
+    return rows.length;
+  }
+
+  @override
   Future<Map<String, dynamic>> rpc(
     String function, {
     Map<String, dynamic>? params,
@@ -114,6 +132,101 @@ Map<String, dynamic> issueRow(String identifier,
     'completed_at': null,
     'updated_at': '2026-11-29T00:00:00Z',
     'created_at': '2026-11-26T00:00:00Z',
+  };
+}
+
+Map<String, dynamic> testCaseRow(
+  String id, {
+  String kind = 'automated',
+  String caseState = 'written',
+  int sortOrder = 0,
+  String title = 'حالة',
+}) {
+  return <String, dynamic>{
+    'id': id,
+    'project_ref': 'P-3A-5',
+    'project_name': 'مستر',
+    'module': 'auth',
+    'title': title,
+    'kind': kind,
+    'case_state': caseState,
+    'source': 'unit',
+    'note': null,
+    'sort_order': sortOrder,
+    'created_at': '2026-11-26T00:00:00Z',
+    'updated_at': '2026-11-29T00:00:00Z',
+  };
+}
+
+Map<String, dynamic> testRunRow(String id, {String runAt = '2026-11-29T10:00:00Z'}) {
+  return <String, dynamic>{
+    'id': id,
+    'project_ref': 'P-3A-5',
+    'project_name': 'مستر',
+    'label': 'تشغيلة $id',
+    'environment': 'demo',
+    'executor': 'سند',
+    'run_at': runAt,
+    'build_ref': null,
+    'note': null,
+    'created_at': '2026-11-29T00:00:00Z',
+    'updated_at': '2026-11-29T00:00:00Z',
+    'tester_id': null,
+  };
+}
+
+Map<String, dynamic> testResultRow(
+  String id, {
+  required String runId,
+  required String caseId,
+  String result = 'pass',
+}) {
+  return <String, dynamic>{
+    'id': id,
+    'run_id': runId,
+    'case_id': caseId,
+    'result': result,
+    'evidence_url': null,
+    'note': null,
+    'created_at': '2026-11-29T10:00:00Z',
+    'tester_id': null,
+  };
+}
+
+Map<String, dynamic> defectRow(
+  String id, {
+  String status = 'open',
+  String severity = 'high',
+  String openedAt = '2026-11-28',
+}) {
+  return <String, dynamic>{
+    'id': id,
+    'project_ref': 'P-3A-5',
+    'project_name': 'مستر',
+    'case_id': null,
+    'title': 'عيب $id',
+    'severity': severity,
+    'status': status,
+    'source': 'e2e',
+    'evidence_url': null,
+    'opened_at': openedAt,
+    'closed_at': null,
+    'note': null,
+    'created_at': '2026-11-28T00:00:00Z',
+    'updated_at': '2026-11-28T00:00:00Z',
+  };
+}
+
+Map<String, dynamic> testerRow(String id, {bool active = true}) {
+  return <String, dynamic>{
+    'id': id,
+    'display_name': 'مختبر $id',
+    'kind': 'human',
+    'role': 'منفّذ',
+    'active': active,
+    'note': null,
+    'created_at': '2026-11-26T00:00:00Z',
+    'updated_at': '2026-11-29T00:00:00Z',
   };
 }
 
@@ -236,6 +349,146 @@ void main() {
       final open = await repo.watchOpenIssues().first;
       expect(open.length, 1);
       expect(open.first.identifier, '3A-944');
+    });
+  });
+
+  group('TestingRepository — عدّادات من الخادم (count=exact)', () {
+    Map<String, List<Map<String, dynamic>>> testingRows() {
+      return <String, List<Map<String, dynamic>>>{
+        'pgos_test_cases': <Map<String, dynamic>>[
+          testCaseRow('MR-AUTH-001', sortOrder: 2),
+          testCaseRow('MR-AUTH-002', caseState: 'gap', sortOrder: 1),
+          testCaseRow('MR-PAY-001', kind: 'manual', sortOrder: 3),
+        ],
+        'pgos_test_runs': <Map<String, dynamic>>[
+          testRunRow('run-1'),
+          testRunRow('run-2', runAt: '2026-11-28T09:00:00Z'),
+        ],
+        'pgos_test_results': <Map<String, dynamic>>[
+          testResultRow('res-1', runId: 'run-1', caseId: 'MR-AUTH-001'),
+          testResultRow(
+            'res-2',
+            runId: 'run-1',
+            caseId: 'MR-PAY-001',
+            result: 'fail',
+          ),
+          testResultRow('res-3', runId: 'run-2', caseId: 'MR-AUTH-001'),
+        ],
+        'pgos_defects': <Map<String, dynamic>>[
+          defectRow('MR-D01'),
+          defectRow(
+            'MR-D02',
+            status: 'fixed',
+            severity: 'low',
+            openedAt: '2026-11-20',
+          ),
+        ],
+        'pgos_testers': <Map<String, dynamic>>[
+          testerRow('t1'),
+          testerRow('t2', active: false),
+        ],
+      };
+    }
+
+    test('العدّادات مطابقة لصفوف الجداول رقمًا برقم', () async {
+      final service = MemorySupabaseService(rowsByTable: testingRows());
+      final repo = SupabaseTestingRepository(service, cache);
+      final data = await repo.counters();
+      final counters = data.counters;
+      expect(data.source, DataSource.live);
+      expect(counters.casesTotal, 3);
+      expect(counters.casesWritten, 2);
+      expect(counters.casesGap, 1);
+      expect(counters.runsTotal, 2);
+      expect(counters.resultsTotal, 3);
+      expect(counters.resultsPass, 2);
+      expect(counters.resultsFail, 1);
+      expect(counters.resultsBlocked, 0);
+      expect(counters.resultsPartial, 0);
+      expect(counters.resultsSkipped, 0);
+      expect(counters.defectsTotal, 2);
+      expect(counters.defectsOpen, 1);
+      expect(counters.defectsFixed, 1);
+      expect(counters.defectsRetested, 0);
+      expect(counters.defectsAcceptedRisk, 0);
+      expect(counters.defectsHigh, 1);
+      expect(counters.defectsMedium, 0);
+      expect(counters.defectsLow, 1);
+      expect(counters.testersTotal, 2);
+      expect(counters.passRate, closeTo(200 / 3, 0.001));
+    });
+
+    test('عدّات تشغيلة واحدة بفلاتر run_id + result', () async {
+      final service = MemorySupabaseService(rowsByTable: testingRows());
+      final repo = SupabaseTestingRepository(service, cache);
+      final data = await repo.resultCountsForRun('run-1');
+      expect(data.counts.total, 2);
+      expect(data.counts.pass, 1);
+      expect(data.counts.fail, 1);
+      expect(data.counts.blocked, 0);
+    });
+
+    test('الحالات مرتبة sort_order تصاعديًا رغم ترتيب الإدخال', () async {
+      final service = MemorySupabaseService(rowsByTable: testingRows());
+      final repo = SupabaseTestingRepository(service, cache);
+      final page = await repo.listCases();
+      expect(
+        page.items.map((c) => c.id).toList(),
+        <String>['MR-AUTH-002', 'MR-AUTH-001', 'MR-PAY-001'],
+      );
+    });
+
+    test('فلاتر الحالات: حالة gap + بحث بالعنوان', () async {
+      final service = MemorySupabaseService(rowsByTable: testingRows());
+      final repo = SupabaseTestingRepository(service, cache);
+      final gaps = await repo.listCases(caseState: TestCaseState.gap);
+      expect(gaps.items.length, 1);
+      expect(gaps.items.first.id, 'MR-AUTH-002');
+      final kinds = await repo.listCases(kind: TestCaseKind.manual);
+      expect(kinds.items.length, 1);
+      expect(kinds.items.first.id, 'MR-PAY-001');
+    });
+
+    test('التشغيلات مرتبة run_at تنازليًا', () async {
+      final service = MemorySupabaseService(rowsByTable: testingRows());
+      final repo = SupabaseTestingRepository(service, cache);
+      final page = await repo.listRuns();
+      expect(page.items.map((r) => r.id).toList(), <String>['run-1', 'run-2']);
+    });
+
+    test('فلاتر العيوب: حالة + خطورة', () async {
+      final service = MemorySupabaseService(rowsByTable: testingRows());
+      final repo = SupabaseTestingRepository(service, cache);
+      final open = await repo.listDefects(status: DefectStatus.open);
+      expect(open.items.length, 1);
+      expect(open.items.first.id, 'MR-D01');
+      final low = await repo.listDefects(severity: DefectSeverity.low);
+      expect(low.items.length, 1);
+      expect(low.items.first.id, 'MR-D02');
+    });
+
+    test('العدّادات بلا شبكة وبلا كاش ← خطأ لا صفر مخترع', () async {
+      final repo =
+          SupabaseTestingRepository(const OfflineSupabaseService(), cache);
+      expect(
+        () => repo.counters(),
+        throwsA(
+          isA<AppError>().having((e) => e.kind, 'kind', AppErrorKind.network),
+        ),
+      );
+    });
+
+    test('العدّادات بلا شبكة مع كاش ← stale بقيم الكاش', () async {
+      final service = MemorySupabaseService(rowsByTable: testingRows());
+      final repo = SupabaseTestingRepository(service, cache);
+      final fresh = await repo.counters();
+      expect(fresh.source, DataSource.live);
+      final offline =
+          SupabaseTestingRepository(const OfflineSupabaseService(), cache);
+      final stale = await offline.counters();
+      expect(stale.source, DataSource.cached);
+      expect(stale.counters.casesTotal, 3);
+      expect(stale.counters.defectsOpen, 1);
     });
   });
 

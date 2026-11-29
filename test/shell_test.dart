@@ -12,6 +12,7 @@ import 'package:pgos/features/environments/data/fake/fake_environments_repositor
 import 'package:pgos/features/issues/data/fake/fake_issues_repository.dart';
 import 'package:pgos/features/lifecycle/data/fake/fake_lifecycle_repository.dart';
 import 'package:pgos/features/projects/data/fake/fake_projects_repository.dart';
+import 'package:pgos/features/testing/data/fake/fake_testing_repository.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 import 'package:pgos/main.dart';
 
@@ -50,7 +51,7 @@ void main() {
     expect(find.text('تسجيل الدخول'), findsOneWidget);
   });
 
-  testWidgets('القشرة: 5 تبويبات — الحقيقية شاشات، والاختبار وحده قريبًا', (
+  testWidgets('القشرة: 5 تبويبات — كلها شاشات حقيقية من P2-T1', (
     WidgetTester tester,
   ) async {
     // سطح طويل (مثل pumpScreen) حتى تُبنى بطاقة الشركة تحت الطي.
@@ -80,6 +81,9 @@ void main() {
           ),
           environmentsRepositoryProvider.overrideWithValue(
             const FakeEnvironmentsRepository(),
+          ),
+          testingRepositoryProvider.overrideWithValue(
+            FakeTestingRepository(),
           ),
         ],
         child: const PgosApp(),
@@ -121,7 +125,7 @@ void main() {
     expect(find.text('مجمّع التفكير والتخطيط'), findsOneWidget);
     expect(find.text('قريبًا'), findsNothing);
 
-    // تبويب الاختبار وحده لسه نايم = حالة «قريبًا» مصممة لا خطأ خام.
+    // تبويب الاختبار شاشة حقيقية من P2-T1 — عدّادات الوهمي، بلا «قريبًا».
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
@@ -129,7 +133,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('قريبًا'), findsOneWidget);
+    expect(find.text('أرقام الوحدة'), findsOneWidget);
+    expect(find.text('قريبًا'), findsNothing);
 
     // تبويب المزيد — قائمة حقيقية.
     await tester.tap(
@@ -141,5 +146,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('دورة الحياة'), findsOneWidget);
     expect(find.text('البيئات'), findsOneWidget);
+    // «قريبًا» الوحيدة الباقية في التطبيق كله: صف الإعدادات (P2-T5).
+    expect(find.text('قريبًا'), findsOneWidget);
   });
 }

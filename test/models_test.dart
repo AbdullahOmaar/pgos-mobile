@@ -4,6 +4,7 @@ import 'package:pgos/features/environments/domain/models/environment.dart';
 import 'package:pgos/features/issues/domain/models/issue.dart';
 import 'package:pgos/features/lifecycle/domain/models/lifecycle.dart';
 import 'package:pgos/features/projects/domain/models/project.dart';
+import 'package:pgos/features/testing/domain/models/testing.dart';
 
 void main() {
   group('PgosProject.fromJson', () {
@@ -277,6 +278,133 @@ void main() {
       expect(entry.projectRef, 'P-3A-5');
       expect(entry.name, 'مستر');
       expect(entry.status, 'live');
+    });
+  });
+
+  group('وحدة الاختبار — fromJson بالأعمدة الحرفية', () {
+    test('PgosTestCase: kind/case_state enums + sort_order', () {
+      final testCase = PgosTestCase.fromJson(<String, dynamic>{
+        'id': 'MR-AUTH-001',
+        'project_ref': 'P-3A-5',
+        'project_name': 'مستر',
+        'module': 'auth',
+        'title': 'تسجيل الدخول بالبريد',
+        'kind': 'automated_local',
+        'case_state': 'gap',
+        'source': 'unit',
+        'note': null,
+        'sort_order': 7,
+        'created_at': '2026-11-26T00:00:00Z',
+        'updated_at': '2026-11-29T00:00:00Z',
+      });
+      expect(testCase.kind, TestCaseKind.automatedLocal);
+      expect(testCase.kind.dbValue, 'automated_local');
+      expect(testCase.caseState, TestCaseState.gap);
+      expect(testCase.sortOrder, 7);
+    });
+
+    test('قيم enum مجهولة ← بدائل آمنة موثقة', () {
+      expect(testCaseKindFromString('???'), TestCaseKind.manual);
+      expect(testCaseStateFromString('???'), TestCaseState.gap);
+      expect(testResultKindFromString('???'), TestResultKind.skipped);
+      expect(defectStatusFromString('???'), DefectStatus.open);
+      expect(defectSeverityFromString('???'), DefectSeverity.medium);
+    });
+
+    test('PgosTestRun: tester_id اختياري + run_at', () {
+      final run = PgosTestRun.fromJson(<String, dynamic>{
+        'id': 'run-1',
+        'project_ref': 'P-3A-5',
+        'project_name': 'مستر',
+        'label': 'تشغيلة',
+        'environment': 'demo',
+        'executor': 'سند',
+        'run_at': '2026-11-29T10:00:00Z',
+        'build_ref': 'f9424b3',
+        'note': null,
+        'created_at': '2026-11-29T00:00:00Z',
+        'updated_at': '2026-11-29T00:00:00Z',
+        'tester_id': 't1',
+      });
+      expect(run.testerId, 't1');
+      expect(run.buildRef, 'f9424b3');
+    });
+
+    test('PgosDefect: accepted_risk + تواريخ date بلا وقت', () {
+      final defect = PgosDefect.fromJson(<String, dynamic>{
+        'id': 'MR-D01',
+        'project_ref': 'P-3A-5',
+        'project_name': 'مستر',
+        'case_id': 'MR-AUTH-002',
+        'title': 'عيب',
+        'severity': 'high',
+        'status': 'accepted_risk',
+        'source': 'e2e',
+        'evidence_url': 'https://example.com/ev',
+        'opened_at': '2026-11-28',
+        'closed_at': null,
+        'note': null,
+        'created_at': '2026-11-28T00:00:00Z',
+        'updated_at': '2026-11-28T00:00:00Z',
+      });
+      expect(defect.status, DefectStatus.acceptedRisk);
+      expect(defect.status.dbValue, 'accepted_risk');
+      // عمود date بلا وقت: DateTime.parse يرجع منتصف ليل محليًا.
+      expect(defect.openedAt, DateTime(2026, 11, 28));
+      expect(defect.closedAt, isNull);
+    });
+
+    test('TestingCounters: toJson/fromJson رحلة كاملة + passRate', () {
+      const counters = TestingCounters(
+        casesTotal: 1436,
+        casesWritten: 1359,
+        casesGap: 77,
+        runsTotal: 47,
+        resultsTotal: 1142,
+        resultsPass: 1042,
+        resultsFail: 51,
+        resultsBlocked: 31,
+        resultsPartial: 16,
+        resultsSkipped: 2,
+        defectsTotal: 80,
+        defectsOpen: 15,
+        defectsFixed: 53,
+        defectsRetested: 7,
+        defectsAcceptedRisk: 5,
+        defectsHigh: 12,
+        defectsMedium: 40,
+        defectsLow: 28,
+        testersTotal: 13,
+      );
+      final restored = TestingCounters.fromJson(counters.toJson());
+      expect(restored.casesTotal, 1436);
+      expect(restored.defectsAcceptedRisk, 5);
+      expect(restored.passRate, closeTo(1042 / 1142 * 100, 0.001));
+    });
+
+    test('TestingCounters: passRate بلا نتائج = null لا صفر', () {
+      const counters = TestingCounters(
+        casesTotal: 0,
+        casesWritten: 0,
+        casesGap: 0,
+        runsTotal: 0,
+        resultsTotal: 0,
+        resultsPass: 0,
+        resultsFail: 0,
+        resultsBlocked: 0,
+        resultsPartial: 0,
+        resultsSkipped: 0,
+        defectsTotal: 0,
+        defectsOpen: 0,
+        defectsFixed: 0,
+        defectsRetested: 0,
+        defectsAcceptedRisk: 0,
+        defectsHigh: 0,
+        defectsMedium: 0,
+        defectsLow: 0,
+        testersTotal: 0,
+      );
+      expect(counters.passRate, isNull);
     });
   });
 }

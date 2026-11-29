@@ -8,6 +8,7 @@ import 'package:pgos/features/environments/data/environments_repository.dart';
 import 'package:pgos/features/issues/data/issues_repository.dart';
 import 'package:pgos/features/lifecycle/data/lifecycle_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
+import 'package:pgos/features/testing/data/testing_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// ربط DI المركزي — الريبو هو الـSSOT؛ الشاشات تستهلك الريبو من هنا فقط.
@@ -59,6 +60,13 @@ final environmentsRepositoryProvider = Provider<EnvironmentsRepository>((ref) {
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
   return SupabaseDashboardRepository(
+    ref.watch(supabaseServiceProvider),
+    ref.watch(localCacheServiceProvider),
+  );
+});
+
+final testingRepositoryProvider = Provider<TestingRepository>((ref) {
+  return SupabaseTestingRepository(
     ref.watch(supabaseServiceProvider),
     ref.watch(localCacheServiceProvider),
   );

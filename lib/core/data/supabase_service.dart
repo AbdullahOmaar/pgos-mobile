@@ -28,6 +28,13 @@ abstract class SupabaseService {
     Map<String, Object?> filters = const <String, Object?>{},
   });
 
+  /// عدّ دقيق من الخادم (PostgREST count=exact عبر HEAD — بلا جلب صفوف).
+  /// للعدّادات فقط؛ القوائم تفضل بصفحات `select` كالمعتاد.
+  Future<int> count(
+    String table, {
+    Map<String, Object?> filters = const <String, Object?>{},
+  });
+
   Future<Map<String, dynamic>> rpc(
     String function, {
     Map<String, dynamic>? params,
@@ -104,6 +111,26 @@ class SupabaseServiceImpl implements SupabaseService {
   }
 
   @override
+  Future<int> count(
+    String table, {
+    Map<String, Object?> filters = const <String, Object?>{},
+  }) async {
+    try {
+      // count() على الـQueryBuilder = طلب HEAD بـ Prefer: count=exact —
+      // الخادم يعدّ ولا يرجع أي صف (postgrest 2.9.1).
+      var query = client.from(table).count(CountOption.exact);
+      for (final entry in filters.entries) {
+        final value = entry.value;
+        if (value == null) continue;
+        query = query.eq(entry.key, value);
+      }
+      return await query;
+    } catch (e) {
+      throw mapSupabaseError(e);
+    }
+  }
+
+  @override
   Future<Map<String, dynamic>> rpc(
     String function, {
     Map<String, dynamic>? params,
@@ -170,6 +197,14 @@ class OfflineSupabaseService implements SupabaseService {
   Future<Map<String, dynamic>?> selectOne(
     String table, {
     required String columns,
+    Map<String, Object?> filters = const <String, Object?>{},
+  }) async {
+    throw AppError.network();
+  }
+
+  @override
+  Future<int> count(
+    String table, {
     Map<String, Object?> filters = const <String, Object?>{},
   }) async {
     throw AppError.network();

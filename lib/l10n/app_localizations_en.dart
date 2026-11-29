@@ -297,4 +297,187 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get more_sign_out => 'Sign out';
+
+  @override
+  String get testing_section_counters => 'Unit numbers';
+
+  @override
+  String get testing_cases => 'Test cases';
+
+  @override
+  String get testing_cases_total => 'Total cases';
+
+  @override
+  String get testing_case_state_written => 'Written';
+
+  @override
+  String get testing_case_state_gap => 'Gap';
+
+  @override
+  String get testing_kind_automated => 'Automated';
+
+  @override
+  String get testing_kind_automated_local => 'Local automated';
+
+  @override
+  String get testing_kind_manual => 'Manual';
+
+  @override
+  String get testing_kind_governance => 'Governance';
+
+  @override
+  String get testing_results => 'Results';
+
+  @override
+  String get testing_results_total => 'Total results';
+
+  @override
+  String get testing_result_pass => 'Passed';
+
+  @override
+  String get testing_result_fail => 'Failed';
+
+  @override
+  String get testing_result_blocked => 'Blocked';
+
+  @override
+  String get testing_result_partial => 'Partial';
+
+  @override
+  String get testing_result_skipped => 'Skipped';
+
+  @override
+  String get testing_pass_rate => 'Pass rate';
+
+  @override
+  String get testing_runs => 'Runs';
+
+  @override
+  String get testing_latest_runs => 'Latest runs';
+
+  @override
+  String get testing_defects => 'Defects';
+
+  @override
+  String get testing_defects_open => 'Open defects';
+
+  @override
+  String get testing_defect_status_open => 'Open';
+
+  @override
+  String get testing_defect_status_fixed => 'Fixed';
+
+  @override
+  String get testing_defect_status_retested => 'Retested';
+
+  @override
+  String get testing_defect_status_accepted_risk => 'Accepted risk';
+
+  @override
+  String get testing_severity_high => 'High';
+
+  @override
+  String get testing_severity_medium => 'Medium';
+
+  @override
+  String get testing_severity_low => 'Low';
+
+  @override
+  String get testing_testers => 'Testers';
+
+  @override
+  String get testing_view_all => 'View all';
+
+  @override
+  String get testing_filter_all => 'All';
+
+  @override
+  String get testing_search_hint => 'Search by case title…';
+
+  @override
+  String get testing_cases_empty => 'No matching cases';
+
+  @override
+  String get testing_runs_empty => 'No runs recorded';
+
+  @override
+  String get testing_results_empty => 'No results recorded';
+
+  @override
+  String get testing_defects_empty => 'No matching defects';
+
+  @override
+  String get testing_testers_empty => 'No testers recorded';
+
+  @override
+  String get testing_load_more => 'Load more';
+
+  @override
+  String get testing_case_not_found => 'Case not found';
+
+  @override
+  String get testing_run_not_found => 'Run not found';
+
+  @override
+  String get testing_defect_not_found => 'Defect not found';
+
+  @override
+  String get testing_case_results => 'Case results';
+
+  @override
+  String get testing_run_results => 'Run results';
+
+  @override
+  String testing_module(Object value) {
+    return 'Module: $value';
+  }
+
+  @override
+  String testing_environment(Object value) {
+    return 'Environment: $value';
+  }
+
+  @override
+  String testing_executor(Object value) {
+    return 'Executor: $value';
+  }
+
+  @override
+  String testing_build(Object value) {
+    return 'Build: $value';
+  }
+
+  @override
+  String testing_project(Object value) {
+    return 'Project: $value';
+  }
+
+  @override
+  String testing_source(Object value) {
+    return 'Source: $value';
+  }
+
+  @override
+  String testing_case_ref(Object value) {
+    return 'Case: $value';
+  }
+
+  @override
+  String testing_opened(Object value) {
+    return 'Opened: $value';
+  }
+
+  @override
+  String testing_closed(Object value) {
+    return 'Closed: $value';
+  }
+
+  @override
+  String get testing_evidence => 'Evidence';
+
+  @override
+  String get testing_active => 'Active';
+
+  @override
+  String get testing_inactive => 'Inactive';
 }

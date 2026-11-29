@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pgos/app_build_info.dart';
-import 'package:pgos/core/widgets/coming_soon_view.dart';
 import 'package:pgos/features/auth/data/auth_providers.dart';
 import 'package:pgos/features/auth/ui/login_view.dart';
 import 'package:pgos/features/dashboard/ui/home_view.dart';
@@ -13,11 +12,19 @@ import 'package:pgos/features/lifecycle/ui/lifecycle_view.dart';
 import 'package:pgos/features/more/ui/more_view.dart';
 import 'package:pgos/features/projects/ui/project_detail_view.dart';
 import 'package:pgos/features/projects/ui/projects_view.dart';
+import 'package:pgos/features/testing/ui/test_case_detail_view.dart';
+import 'package:pgos/features/testing/ui/test_cases_view.dart';
+import 'package:pgos/features/testing/ui/test_defect_detail_view.dart';
+import 'package:pgos/features/testing/ui/test_defects_view.dart';
+import 'package:pgos/features/testing/ui/test_run_detail_view.dart';
+import 'package:pgos/features/testing/ui/test_runs_view.dart';
+import 'package:pgos/features/testing/ui/testers_view.dart';
+import 'package:pgos/features/testing/ui/testing_view.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 
 /// التنقل التصريحي — مسارات عقود v1 (§6).
-/// القشرة: تنقل سفلي 5 تبويبات (رئيسية/مشاريع/بنود/اختبار/المزيد).
-/// الشاشات الحقيقية في P1-T6 (الاختبار وحده لسه «قريبًا» — P2-T1).
+/// القشرة: تنقل سفلي 5 تبويبات (رئيسية/مشاريع/بنود/اختبار/المزيد) —
+/// كلها شاشات حقيقية من P2-T1 (وحدة الاختبار آخر تبويب اتبنى).
 /// الحارس (P1-T5): بلا جلسة مالك ← /login؛ بجلسة مالك على /login أو /splash ← /home.
 GoRouter buildAppRouter(
   AuthGateNotifier gate, {
@@ -76,6 +83,47 @@ GoRouter buildAppRouter(
       path: '/environments',
       builder: (BuildContext context, GoRouterState state) =>
           const EnvironmentsView(),
+    ),
+    GoRoute(
+      path: '/testing/cases',
+      builder: (BuildContext context, GoRouterState state) =>
+          const TestCasesView(),
+    ),
+    GoRoute(
+      path: '/testing/cases/:id',
+      builder: (BuildContext context, GoRouterState state) =>
+          TestCaseDetailView(
+        caseId: state.pathParameters['id']!,
+      ),
+    ),
+    GoRoute(
+      path: '/testing/runs',
+      builder: (BuildContext context, GoRouterState state) =>
+          const TestRunsView(),
+    ),
+    GoRoute(
+      path: '/testing/runs/:id',
+      builder: (BuildContext context, GoRouterState state) =>
+          TestRunDetailView(
+        runId: state.pathParameters['id']!,
+      ),
+    ),
+    GoRoute(
+      path: '/testing/defects',
+      builder: (BuildContext context, GoRouterState state) =>
+          const TestDefectsView(),
+    ),
+    GoRoute(
+      path: '/testing/defects/:id',
+      builder: (BuildContext context, GoRouterState state) =>
+          TestDefectDetailView(
+        defectId: state.pathParameters['id']!,
+      ),
+    ),
+    GoRoute(
+      path: '/testing/testers',
+      builder: (BuildContext context, GoRouterState state) =>
+          const TestersView(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (
@@ -151,9 +199,7 @@ GoRouter buildAppRouter(
             GoRoute(
               path: '/testing',
               builder: (BuildContext context, GoRouterState state) =>
-                  ComingSoonView(
-                title: AppLocalizations.of(context).nav_testing,
-              ),
+                  const TestingView(),
             ),
           ],
         ),

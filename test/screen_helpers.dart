@@ -14,6 +14,8 @@ import 'package:pgos/features/lifecycle/data/fake/fake_lifecycle_repository.dart
 import 'package:pgos/features/lifecycle/data/lifecycle_repository.dart';
 import 'package:pgos/features/projects/data/fake/fake_projects_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
+import 'package:pgos/features/testing/data/fake/fake_testing_repository.dart';
+import 'package:pgos/features/testing/data/testing_repository.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 
 /// ضخ شاشة مع وهميات الريبو — نفس التغليف (ثيم + ترجمة) في كل اختبار.
@@ -26,6 +28,7 @@ Future<void> pumpScreen(
   IssuesRepository? issues,
   LifecycleRepository? lifecycle,
   EnvironmentsRepository? environments,
+  TestingRepository? testing,
 }) async {
   // سطح 375px بعرض الهاتف وارتفاع يكفي كل المحتوى (ListView كسول:
   // ما تحت الطي لا يُبنى أصلًا في اختبار 600px الافتراضي).
@@ -50,6 +53,9 @@ Future<void> pumpScreen(
         ),
         environmentsRepositoryProvider.overrideWithValue(
           environments ?? const FakeEnvironmentsRepository(),
+        ),
+        testingRepositoryProvider.overrideWithValue(
+          testing ?? FakeTestingRepository(),
         ),
       ],
       child: MaterialApp(
