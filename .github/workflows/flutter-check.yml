@@ -1,18 +1,13 @@
 name: flutter-check
 
-# بوابة فحص فلاتر اوس (pgos-mobile/) — منفصلة تمامًا عن CI الويب:
-# analyze + gen-l10n + اكتمال ARB (لغتان) + اختبارات + بناء APK دخاني.
-# ملاحظة: الريبو ده ريبو عمل محلي لحد التجميد؛ الـworkflow يشتغل عند دفعه
-# لريبو الشركة (3A-Automation/pgos-mobile) — اسم التطبيق/Bundle ID محفوظ للمالك.
+# بوابة فحص فلاتر اوس — منفصلة تمامًا عن CI الويب:
+# analyze + gen-l10n + اكتمال ARB (لغتان) + اختبارات + بناء APK + رفعه.
+# الريبو ده standalone (جذر الريبو = التطبيق) — اسم التطبيق/Bundle ID محفوظ للمالك.
+# الأسرار المطلوبة: PGOS_SUPABASE_URL (مشروع dev) + PGOS_SUPABASE_ANON_KEY
+# (المفتاح القابل للنشر للمشروع — مفتاح عميل بالتصميم، مش سر خادم).
 on:
   push:
-    paths:
-      - 'pgos-mobile/**'
-      - '.github/workflows/flutter-check.yml'
   pull_request:
-    paths:
-      - 'pgos-mobile/**'
-      - '.github/workflows/flutter-check.yml'
 
 permissions:
   contents: read
@@ -20,9 +15,6 @@ permissions:
 jobs:
   flutter-check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: pgos-mobile
     env:
       SUPABASE_URL: ${{ secrets.PGOS_SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.PGOS_SUPABASE_ANON_KEY }}
@@ -50,3 +42,10 @@ jobs:
           --dart-define=APP_BUILT_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           --dart-define=SUPABASE_URL=$SUPABASE_URL
           --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
+      - name: Upload APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa # v4
+        with:
+          name: pgos-apk-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
