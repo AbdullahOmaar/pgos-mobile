@@ -15,7 +15,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_cached_data => 'Saved data';
 
   @override
+  String common_cached_data_at(Object time) {
+    return 'Saved data — $time';
+  }
+
+  @override
   String get common_duplicate_entry => 'This record already exists';
+
+  @override
+  String get common_empty => 'Nothing here yet';
+
+  @override
+  String get common_error_title => 'Could not load data';
+
+  @override
+  String get common_loading => 'Loading…';
 
   @override
   String get common_network_error =>
@@ -40,4 +54,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get common_unexpected_error =>
       'Something unexpected happened — try again';
+
+  @override
+  String get nav_home => 'Home';
+
+  @override
+  String get nav_issues => 'Issues';
+
+  @override
+  String get nav_more => 'More';
+
+  @override
+  String get nav_projects => 'Projects';
+
+  @override
+  String get nav_testing => 'Testing';
+
+  @override
+  String get settings_language => 'Language';
+
+  @override
+  String get settings_theme => 'Appearance';
+
+  @override
+  String get settings_theme_dark => 'Dark';
+
+  @override
+  String get settings_theme_light => 'Light';
+
+  @override
+  String get settings_theme_system => 'System';
+
+  @override
+  String get settings_title => 'Settings';
 }

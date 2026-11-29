@@ -110,11 +110,35 @@ abstract class AppLocalizations {
   /// **'بيانات محفوظة'**
   String get common_cached_data;
 
+  /// No description provided for @common_cached_data_at.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات محفوظة — {time}'**
+  String common_cached_data_at(Object time);
+
   /// No description provided for @common_duplicate_entry.
   ///
   /// In ar, this message translates to:
   /// **'السجل ده موجود قبل كده'**
   String get common_duplicate_entry;
+
+  /// No description provided for @common_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش بيانات هنا'**
+  String get common_empty;
+
+  /// No description provided for @common_error_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل البيانات'**
+  String get common_error_title;
+
+  /// No description provided for @common_loading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحميل…'**
+  String get common_loading;
 
   /// No description provided for @common_network_error.
   ///
@@ -157,6 +181,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حصلت مشكلة غير متوقعة — حاول تاني'**
   String get common_unexpected_error;
+
+  /// No description provided for @nav_home.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get nav_home;
+
+  /// No description provided for @nav_issues.
+  ///
+  /// In ar, this message translates to:
+  /// **'البنود'**
+  String get nav_issues;
+
+  /// No description provided for @nav_more.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get nav_more;
+
+  /// No description provided for @nav_projects.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاريع'**
+  String get nav_projects;
+
+  /// No description provided for @nav_testing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختبار'**
+  String get nav_testing;
+
+  /// No description provided for @settings_language.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get settings_language;
+
+  /// No description provided for @settings_theme.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get settings_theme;
+
+  /// No description provided for @settings_theme_dark.
+  ///
+  /// In ar, this message translates to:
+  /// **'داكن'**
+  String get settings_theme_dark;
+
+  /// No description provided for @settings_theme_light.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get settings_theme_light;
+
+  /// No description provided for @settings_theme_system.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get settings_theme_system;
+
+  /// No description provided for @settings_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get settings_title;
 }
 
 class _AppLocalizationsDelegate

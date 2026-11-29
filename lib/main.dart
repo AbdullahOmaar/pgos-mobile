@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pgos/core/config/app_config.dart';
 import 'package:pgos/core/router/app_router.dart';
+import 'package:pgos/core/theme/app_theme.dart';
+import 'package:pgos/core/theme/appearance_providers.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -30,7 +32,7 @@ class PgosApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       routerConfig: appRouter,
-      locale: const Locale('ar'),
+      locale: ref.watch(localeProvider),
       supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         AppLocalizations.delegate,
@@ -38,8 +40,9 @@ class PgosApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: ThemeData.light(useMaterial3: true),
-      darkTheme: ThemeData.dark(useMaterial3: true),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ref.watch(themeModeProvider),
       debugShowCheckedModeBanner: false,
     );
   }

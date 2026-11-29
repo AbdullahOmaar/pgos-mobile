@@ -29,10 +29,8 @@ class AppBuildInfo {
       _compareVersions(version, minSupportedVersion) >= 0;
 
   static int _compareVersions(String a, String b) {
-    final List<int> pa =
-        a.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-    final List<int> pb =
-        b.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+    final List<int> pa = a.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+    final List<int> pb = b.split('.').map((e) => int.tryParse(e) ?? 0).toList();
     for (var i = 0; i < 3; i++) {
       final int x = i < pa.length ? pa[i] : 0;
       final int y = i < pb.length ? pb[i] : 0;

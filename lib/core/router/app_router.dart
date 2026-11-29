@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pgos/app_build_info.dart';
+import 'package:pgos/core/widgets/coming_soon_view.dart';
+import 'package:pgos/features/gallery/ui/gallery_view.dart';
+import 'package:pgos/l10n/app_localizations.dart';
 
-/// التنقل التصريحي — مسارات عقود v1 (§6). الشاشات الحقيقية في P1-T3/P1-T6.
-/// السبلاش يعرض سطر الإصدار من بيانات البناء (قاعدة مالك).
+/// التنقل التصريحي — مسارات عقود v1 (§6).
+/// القشرة: تنقل سفلي 5 تبويبات (رئيسية/مشاريع/بنود/اختبار/المزيد).
+/// الشاشات الحقيقية في P1-T6؛ لحدها كل تبويب يعرض حالة «قريبًا» المصممة.
 final GoRouter appRouter = GoRouter(
   initialLocation: '/splash',
   routes: <RouteBase>[
@@ -15,12 +19,111 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/login',
       builder: (BuildContext context, GoRouterState state) =>
-          const _PlaceholderView(title: 'الدخول'),
+          ComingSoonView(title: AppLocalizations.of(context).common_soon),
     ),
     GoRoute(
-      path: '/home',
+      path: '/gallery',
       builder: (BuildContext context, GoRouterState state) =>
-          const _PlaceholderView(title: 'الرئيسية'),
+          const GalleryView(),
+    ),
+    StatefulShellRoute.indexedStack(
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+        StatefulNavigationShell shell,
+      ) {
+        return Scaffold(
+          body: shell,
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: shell.goBranch,
+            destinations: <NavigationDestination>[
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home),
+                label: AppLocalizations.of(context).nav_home,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.folder_outlined),
+                selectedIcon: const Icon(Icons.folder),
+                label: AppLocalizations.of(context).nav_projects,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.task_outlined),
+                selectedIcon: const Icon(Icons.task),
+                label: AppLocalizations.of(context).nav_issues,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.bug_report_outlined),
+                selectedIcon: const Icon(Icons.bug_report),
+                label: AppLocalizations.of(context).nav_testing,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.more_horiz),
+                selectedIcon: const Icon(Icons.more_horiz),
+                label: AppLocalizations.of(context).nav_more,
+              ),
+            ],
+          ),
+        );
+      },
+      branches: <StatefulShellBranch>[
+        StatefulShellBranch(
+          routes: <RouteBase>[
+            GoRoute(
+              path: '/home',
+              builder: (BuildContext context, GoRouterState state) =>
+                  ComingSoonView(
+                title: AppLocalizations.of(context).nav_home,
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: <RouteBase>[
+            GoRoute(
+              path: '/projects',
+              builder: (BuildContext context, GoRouterState state) =>
+                  ComingSoonView(
+                title: AppLocalizations.of(context).nav_projects,
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: <RouteBase>[
+            GoRoute(
+              path: '/issues',
+              builder: (BuildContext context, GoRouterState state) =>
+                  ComingSoonView(
+                title: AppLocalizations.of(context).nav_issues,
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: <RouteBase>[
+            GoRoute(
+              path: '/testing',
+              builder: (BuildContext context, GoRouterState state) =>
+                  ComingSoonView(
+                title: AppLocalizations.of(context).nav_testing,
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: <RouteBase>[
+            GoRoute(
+              path: '/more',
+              builder: (BuildContext context, GoRouterState state) =>
+                  ComingSoonView(
+                title: AppLocalizations.of(context).nav_more,
+              ),
+            ),
+          ],
+        ),
+      ],
     ),
   ],
 );
@@ -44,19 +147,6 @@ class SplashView extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _PlaceholderView extends StatelessWidget {
-  const _PlaceholderView({required this.title});
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(child: Text(title)),
     );
   }
 }
