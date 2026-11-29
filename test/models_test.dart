@@ -1,0 +1,190 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pgos/features/dashboard/domain/models/dashboard.dart';
+import 'package:pgos/features/environments/domain/models/environment.dart';
+import 'package:pgos/features/issues/domain/models/issue.dart';
+import 'package:pgos/features/lifecycle/domain/models/lifecycle.dart';
+import 'package:pgos/features/projects/domain/models/project.dart';
+
+void main() {
+  group('PgosProject.fromJson', () {
+    test('يقرأ صفًا حقيقيًا من pgos_projects', () {
+      final project = PgosProject.fromJson(<String, dynamic>{
+        'id': '11111111-1111-1111-1111-111111111111',
+        'linear_id': 'lin_123',
+        'name': 'مستر',
+        'summary': 'منصة المدرس',
+        'url': 'https://example.com',
+        'color': '#3b3fa3',
+        'status_name': 'نشط',
+        'created_at': '2026-01-01T00:00:00Z',
+        'updated_at': '2026-11-29T00:00:00Z',
+      });
+      expect(project.name, 'مستر');
+      expect(project.linearId, 'lin_123');
+      expect(project.color, '#3b3fa3');
+    });
+  });
+
+  group('ProjectHealth.fromJson', () {
+    test('يقرأ صف COMPANY ويحسب المستوى', () {
+      final health = ProjectHealth.fromJson(<String, dynamic>{
+        'id': 'h1',
+        'project_ref': 'COMPANY',
+        'project_name': 'الشركة',
+        'week_start': '2026-11-24',
+        'phase_label': 'فيز 2',
+        'phase_pct': 85,
+        'phase_pct_week_ago': 83,
+        'weekly_delta_pp': 2,
+        'dev_rate_pct': 40.5,
+        'completed_week': 3,
+        'completed_3d': 1,
+        'sprint_done': 5,
+        'sprint_total': 7,
+        'sprint_pct': 71.4,
+        'health': 'green',
+        'health_reason': 'على المسار',
+        'computed_at': '2026-11-29T03:00:00Z',
+      });
+      expect(health.health, HealthLevel.green);
+      expect(health.phasePct, 85);
+      expect(health.sprintTotal, 7);
+    });
+
+    test('قيمة صحة مجهولة ← yellow', () {
+      expect(healthLevelFromString('weird'), HealthLevel.yellow);
+    });
+  });
+
+  group('PgosIssue.fromJson', () {
+    test('يقرأ بندًا مع labels JSONB', () {
+      final issue = PgosIssue.fromJson(<String, dynamic>{
+        'id': 'a1111111-1111-1111-1111-111111111111',
+        'identifier': '3A-944',
+        'title': 'مجمّع التفكير',
+        'description': null,
+        'status_name': 'Backlog',
+        'status_type': 'backlog',
+        'priority_value': 2,
+        'due_date': null,
+        'url': null,
+        'project_id': null,
+        'project_linear_id': null,
+        'assignee_id': null,
+        'assignee_name': null,
+        'labels': <dynamic>['Phase 2', 'PGOS'],
+        'completed_at': null,
+        'updated_at': '2026-11-29T00:00:00Z',
+        'created_at': '2026-11-26T00:00:00Z',
+      });
+      expect(issue.identifier, '3A-944');
+      expect(issue.labels, <String>['Phase 2', 'PGOS']);
+      expect(issue.isDone, isFalse);
+    });
+
+    test('completed ← isDone', () {
+      final issue = PgosIssue.fromJson(<String, dynamic>{
+        'id': 'a2',
+        'identifier': '3A-948',
+        'title': 'تم',
+        'status_name': 'Done',
+        'status_type': 'completed',
+        'priority_value': 1,
+        'labels': <dynamic>[],
+        'completed_at': '2026-11-29T00:00:00Z',
+        'updated_at': '2026-11-29T00:00:00Z',
+        'created_at': '2026-11-27T00:00:00Z',
+      });
+      expect(issue.isDone, isTrue);
+      expect(issue.completedAt, isNotNull);
+    });
+  });
+
+  group('Lifecycle', () {
+    test('fromJson للخطوة ولحالة المشروع', () {
+      final step = LifecycleStep.fromJson(<String, dynamic>{
+        'step_key': 'research',
+        'section': 'تخطيط',
+        'title': 'بحث',
+        'description': null,
+        'sort_order': 1,
+      });
+      expect(step.sortOrder, 1);
+      final state = ProjectLifecycle.fromJson(<String, dynamic>{
+        'id': 'l1',
+        'project_ref': 'mister',
+        'project_name': 'مستر',
+        'step_key': 'research',
+        'status': 'done',
+        'note': null,
+        'updated_at': '2026-11-29T00:00:00Z',
+      });
+      expect(state.status, LifecycleStatus.done);
+    });
+  });
+
+  group('Environment', () {
+    test('fromJson لبيئة ديمو حية', () {
+      final env = PgosEnvironment.fromJson(<String, dynamic>{
+        'id': 'e1',
+        'project_ref': 'mister',
+        'env_key': 'demo',
+        'env_label': 'ديمو',
+        'url': 'https://teacher-app-prod.pages.dev',
+        'hosting': 'pages.dev',
+        'version': '1.17.0',
+        'last_deploy_at': '2026-11-29T00:00:00Z',
+        'status': 'live',
+        'http_code': 200,
+        'updated_at': '2026-11-29T00:00:00Z',
+        'created_at': '2026-01-01T00:00:00Z',
+      });
+      expect(env.isLive, isTrue);
+      expect(env.httpCode, 200);
+    });
+  });
+
+  group('CompanyKpis.fromHealthRows', () {
+    test('يجمع المؤشرات من صفوف الصحة — بلا عدّ عميل', () {
+      final rows = <ProjectHealth>[
+        ProjectHealth(
+          id: 'h1',
+          projectRef: 'mister',
+          projectName: 'مستر',
+          weekStart: DateTime.utc(2026, 11, 24),
+          phasePct: 85,
+          completedWeek: 3,
+          completed3d: 1,
+          sprintDone: 5,
+          sprintTotal: 7,
+          health: HealthLevel.green,
+          healthReason: 'على المسار',
+          computedAt: DateTime.utc(2026, 11, 29),
+        ),
+        ProjectHealth(
+          id: 'h2',
+          projectRef: 'nounou',
+          projectName: 'نونو',
+          weekStart: DateTime.utc(2026, 11, 24),
+          phasePct: 73,
+          completedWeek: 2,
+          completed3d: 0,
+          sprintDone: 4,
+          sprintTotal: 5,
+          health: HealthLevel.red,
+          healthReason: 'متأخر',
+          computedAt: DateTime.utc(2026, 11, 29),
+        ),
+      ];
+      final kpis = CompanyKpis.fromHealthRows(rows);
+      expect(kpis.totalProjects, 2);
+      expect(kpis.healthGreen, 1);
+      expect(kpis.healthRed, 1);
+      expect(kpis.completedThisWeek, 5);
+      expect(kpis.sprintDone, 9);
+      expect(kpis.sprintTotal, 12);
+      expect(kpis.avgPhasePct, closeTo(79, 0.01));
+      expect(kpis.sprintRate, closeTo(0.75, 0.001));
+    });
+  });
+}

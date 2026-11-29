@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pgos/core/config/app_config.dart';
+import 'package:pgos/core/data/app_database.dart';
+import 'package:pgos/core/data/providers.dart';
 import 'package:pgos/core/router/app_router.dart';
 import 'package:pgos/core/theme/app_theme.dart';
 import 'package:pgos/core/theme/appearance_providers.dart';
@@ -22,7 +24,13 @@ Future<void> main() async {
       ),
     );
   }
-  runApp(const ProviderScope(child: PgosApp()));
+  final db = await AppDatabase.openOnDevice();
+  runApp(
+    ProviderScope(
+      overrides: <Override>[appDatabaseProvider.overrideWithValue(db)],
+      child: const PgosApp(),
+    ),
+  );
 }
 
 class PgosApp extends ConsumerWidget {
