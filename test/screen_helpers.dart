@@ -14,7 +14,11 @@ import 'package:pgos/features/lifecycle/data/fake/fake_lifecycle_repository.dart
 import 'package:pgos/features/lifecycle/data/lifecycle_repository.dart';
 import 'package:pgos/features/notifications/data/fake/fake_notifications_repository.dart';
 import 'package:pgos/features/notifications/data/notifications_repository.dart';
+import 'package:pgos/features/org/data/fake/fake_org_repository.dart';
+import 'package:pgos/features/org/data/org_repository.dart';
 import 'package:pgos/features/projects/data/fake/fake_projects_repository.dart';
+import 'package:pgos/features/records/data/fake/fake_records_repository.dart';
+import 'package:pgos/features/records/data/records_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
 import 'package:pgos/features/testing/data/fake/fake_testing_repository.dart';
 import 'package:pgos/features/testing/data/testing_repository.dart';
@@ -32,6 +36,8 @@ Future<void> pumpScreen(
   EnvironmentsRepository? environments,
   TestingRepository? testing,
   NotificationsRepository? notifications,
+  OrgRepository? org,
+  RecordsRepository? records,
 }) async {
   // سطح 375px بعرض الهاتف وارتفاع يكفي كل المحتوى (ListView كسول:
   // ما تحت الطي لا يُبنى أصلًا في اختبار 600px الافتراضي).
@@ -62,6 +68,12 @@ Future<void> pumpScreen(
         ),
         notificationsRepositoryProvider.overrideWithValue(
           notifications ?? FakeNotificationsRepository(),
+        ),
+        orgRepositoryProvider.overrideWithValue(
+          org ?? FakeOrgRepository(),
+        ),
+        recordsRepositoryProvider.overrideWithValue(
+          records ?? FakeRecordsRepository(),
         ),
       ],
       child: MaterialApp(

@@ -626,6 +626,18 @@ abstract class AppLocalizations {
   /// **'البيئات'**
   String get more_environments;
 
+  /// No description provided for @more_org.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنظيم'**
+  String get more_org;
+
+  /// No description provided for @more_records.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get more_records;
+
   /// No description provided for @more_about.
   ///
   /// In ar, this message translates to:
@@ -1051,6 +1063,294 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'القراءة والتفضيلات مرتبطة بجهاز مسجّل في نظام الويب — هذا التطبيق بلا تسجيل جهاز بعد'**
   String get notifications_device_note;
+
+  /// No description provided for @org_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنظيم والمقر'**
+  String get org_title;
+
+  /// No description provided for @org_structure_tab.
+  ///
+  /// In ar, this message translates to:
+  /// **'هيكل الشركة'**
+  String get org_structure_tab;
+
+  /// No description provided for @org_office_tab.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقر'**
+  String get org_office_tab;
+
+  /// No description provided for @org_empty_structure.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أقسام مسجلة في هيكل الشركة'**
+  String get org_empty_structure;
+
+  /// No description provided for @org_empty_office.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أقسام مسجلة في المقر'**
+  String get org_empty_office;
+
+  /// No description provided for @org_no_department.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون قسم'**
+  String get org_no_department;
+
+  /// No description provided for @org_no_group.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون مجموعة'**
+  String get org_no_group;
+
+  /// No description provided for @org_rooms_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرف'**
+  String get org_rooms_title;
+
+  /// No description provided for @org_desk.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتب: {value}'**
+  String org_desk(Object value);
+
+  /// No description provided for @org_current_task.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهمة الحالية: {value}'**
+  String org_current_task(Object value);
+
+  /// No description provided for @org_tasks_open.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام مفتوحة: {value}'**
+  String org_tasks_open(Object value);
+
+  /// No description provided for @org_rating.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم: {value}'**
+  String org_rating(Object value);
+
+  /// No description provided for @org_tools_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدوات'**
+  String get org_tools_title;
+
+  /// No description provided for @org_projects_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاريع'**
+  String get org_projects_title;
+
+  /// No description provided for @records_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get records_title;
+
+  /// No description provided for @records_decisions_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرارات المقر'**
+  String get records_decisions_title;
+
+  /// No description provided for @records_decisions_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قرارات مسجلة'**
+  String get records_decisions_empty;
+
+  /// No description provided for @records_decision_not_found.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرار غير موجود'**
+  String get records_decision_not_found;
+
+  /// No description provided for @records_decision_rationale.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسوّغ'**
+  String get records_decision_rationale;
+
+  /// No description provided for @records_decision_effective.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ السريان: {value}'**
+  String records_decision_effective(Object value);
+
+  /// No description provided for @records_decision_created.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئ: {value}'**
+  String records_decision_created(Object value);
+
+  /// No description provided for @records_releases_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدارات'**
+  String get records_releases_title;
+
+  /// No description provided for @records_releases_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إصدارات مسجلة'**
+  String get records_releases_empty;
+
+  /// No description provided for @records_checklist_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة الفحص'**
+  String get records_checklist_title;
+
+  /// No description provided for @records_checklist_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بنود فحص مسجلة'**
+  String get records_checklist_empty;
+
+  /// No description provided for @records_checklist_how.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحقق: {value}'**
+  String records_checklist_how(Object value);
+
+  /// No description provided for @records_project_teacher.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستر'**
+  String get records_project_teacher;
+
+  /// No description provided for @records_project_nounou.
+  ///
+  /// In ar, this message translates to:
+  /// **'نونو'**
+  String get records_project_nounou;
+
+  /// No description provided for @records_project_pgos.
+  ///
+  /// In ar, this message translates to:
+  /// **'اوس'**
+  String get records_project_pgos;
+
+  /// No description provided for @records_project_aiba.
+  ///
+  /// In ar, this message translates to:
+  /// **'AIBA'**
+  String get records_project_aiba;
+
+  /// No description provided for @records_status_done.
+  ///
+  /// In ar, this message translates to:
+  /// **'منجز'**
+  String get records_status_done;
+
+  /// No description provided for @records_status_partial.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزئي'**
+  String get records_status_partial;
+
+  /// No description provided for @records_status_not_started.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يبدأ'**
+  String get records_status_not_started;
+
+  /// No description provided for @records_status_na.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ينطبق'**
+  String get records_status_na;
+
+  /// No description provided for @records_status_not_evaluated.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُقيّم بعد'**
+  String get records_status_not_evaluated;
+
+  /// No description provided for @records_log_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات'**
+  String get records_log_title;
+
+  /// No description provided for @records_log_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا سجلات بعد'**
+  String get records_log_empty;
+
+  /// No description provided for @records_ledger_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفتر'**
+  String get records_ledger_title;
+
+  /// No description provided for @records_ledger_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفتر فارغ'**
+  String get records_ledger_empty;
+
+  /// No description provided for @records_ledger_chain_linked.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترابط السلسلة سليم'**
+  String get records_ledger_chain_linked;
+
+  /// No description provided for @records_ledger_chain_broken.
+  ///
+  /// In ar, this message translates to:
+  /// **'كسر في الترابط عند القيد {value}'**
+  String records_ledger_chain_broken(Object value);
+
+  /// No description provided for @records_ledger_count.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد القيود: {value}'**
+  String records_ledger_count(Object value);
+
+  /// No description provided for @records_ledger_chain_note.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفحص المحلي يتحقق من ترابط كل قيد بسابقه فقط — إعادة حساب البصمات (SHA-256) تتم وقت توليد البيانات في خط الأنابيب، والبصمات الخام لا تُعرض (نفس قاعدة الويب)'**
+  String get records_ledger_chain_note;
+
+  /// No description provided for @records_ledger_seq.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد #{value}'**
+  String records_ledger_seq(Object value);
+
+  /// No description provided for @records_sprints_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبرنتات'**
+  String get records_sprints_title;
+
+  /// No description provided for @records_sprints_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا سبرنتات مسجلة'**
+  String get records_sprints_empty;
+
+  /// No description provided for @records_sprint_points.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقاط: {value}'**
+  String records_sprint_points(Object value);
+
+  /// No description provided for @records_sprint_items_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بنود في هذا السبرنت'**
+  String get records_sprint_items_empty;
 }
 
 class _AppLocalizationsDelegate

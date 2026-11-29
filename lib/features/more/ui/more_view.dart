@@ -7,8 +7,8 @@ import 'package:pgos/features/notifications/ui/notifications_providers.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 
 /// «المزيد» — قائمة حقيقية: إشعارات (P2-T3 — مع شارة غير مقروء) ودورة
-/// الحياة والبيئات (P1-T6)؛ الإعدادات لسه «قريبًا» (P2-T5)؛
-/// حول + سطر الإصدار + خروج.
+/// الحياة والبيئات (P1-T6) والتنظيم والسجل (P2-T4)؛ الإعدادات لسه
+/// «قريبًا» (P2-T5)؛ حول + سطر الإصدار + خروج.
 class MoreView extends ConsumerWidget {
   const MoreView({super.key});
 
@@ -37,6 +37,16 @@ class MoreView extends ConsumerWidget {
             leading: const Icon(Icons.cloud_outlined),
             title: Text(l10n.more_environments),
             onTap: () => context.push('/environments'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.account_tree_outlined),
+            title: Text(l10n.more_org),
+            onTap: () => context.push('/org'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.menu_book_outlined),
+            title: Text(l10n.more_records),
+            onTap: () => context.push('/records'),
           ),
           ListTile(
             leading: const Icon(Icons.settings_outlined),

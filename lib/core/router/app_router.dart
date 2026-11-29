@@ -11,7 +11,10 @@ import 'package:pgos/features/issues/ui/issues_view.dart';
 import 'package:pgos/features/lifecycle/ui/lifecycle_view.dart';
 import 'package:pgos/features/more/ui/more_view.dart';
 import 'package:pgos/features/notifications/ui/notifications_view.dart';
+import 'package:pgos/features/org/ui/org_view.dart';
 import 'package:pgos/features/projects/ui/project_detail_view.dart';
+import 'package:pgos/features/records/ui/decision_detail_view.dart';
+import 'package:pgos/features/records/ui/records_view.dart';
 import 'package:pgos/features/projects/ui/projects_view.dart';
 import 'package:pgos/features/testing/ui/test_case_detail_view.dart';
 import 'package:pgos/features/testing/ui/test_cases_view.dart';
@@ -125,6 +128,23 @@ GoRouter buildAppRouter(
       path: '/notifications',
       builder: (BuildContext context, GoRouterState state) =>
           const NotificationsView(),
+    ),
+    GoRoute(
+      path: '/org',
+      builder: (BuildContext context, GoRouterState state) =>
+          const OrgView(),
+    ),
+    GoRoute(
+      path: '/records',
+      builder: (BuildContext context, GoRouterState state) =>
+          const RecordsView(),
+    ),
+    GoRoute(
+      path: '/records/decisions/:id',
+      builder: (BuildContext context, GoRouterState state) =>
+          DecisionDetailView(
+        decisionId: state.pathParameters['id']!,
+      ),
     ),
     GoRoute(
       path: '/testing/testers',

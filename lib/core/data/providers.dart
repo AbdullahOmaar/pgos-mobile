@@ -11,7 +11,9 @@ import 'package:pgos/features/issues/data/issues_repository.dart';
 import 'package:pgos/features/lifecycle/data/lifecycle_repository.dart';
 import 'package:pgos/features/notifications/data/live_update_service.dart';
 import 'package:pgos/features/notifications/data/notifications_repository.dart';
+import 'package:pgos/features/org/data/org_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
+import 'package:pgos/features/records/data/records_repository.dart';
 import 'package:pgos/features/testing/data/testing_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -90,6 +92,20 @@ final actionsAvailabilityProvider = Provider<ActionsAvailability>((ref) {
 final notificationsRepositoryProvider =
     Provider<NotificationsRepository>((ref) {
   return SupabaseNotificationsRepository(
+    ref.watch(supabaseServiceProvider),
+    ref.watch(localCacheServiceProvider),
+  );
+});
+
+final orgRepositoryProvider = Provider<OrgRepository>((ref) {
+  return SupabaseOrgRepository(
+    ref.watch(supabaseServiceProvider),
+    ref.watch(localCacheServiceProvider),
+  );
+});
+
+final recordsRepositoryProvider = Provider<RecordsRepository>((ref) {
+  return SupabaseRecordsRepository(
     ref.watch(supabaseServiceProvider),
     ref.watch(localCacheServiceProvider),
   );

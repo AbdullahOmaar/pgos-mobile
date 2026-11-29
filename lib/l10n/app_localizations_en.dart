@@ -293,6 +293,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get more_environments => 'Environments';
 
   @override
+  String get more_org => 'Organization';
+
+  @override
+  String get more_records => 'Records';
+
+  @override
   String get more_about => 'About';
 
   @override
@@ -524,4 +530,171 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifications_device_note =>
       'Read state and preferences are tied to a device registered in the web system — this app has no registered device yet';
+
+  @override
+  String get org_title => 'Organization & HQ';
+
+  @override
+  String get org_structure_tab => 'Company structure';
+
+  @override
+  String get org_office_tab => 'HQ office';
+
+  @override
+  String get org_empty_structure => 'No departments in the company structure';
+
+  @override
+  String get org_empty_office => 'No departments in the HQ office';
+
+  @override
+  String get org_no_department => 'No department';
+
+  @override
+  String get org_no_group => 'No group';
+
+  @override
+  String get org_rooms_title => 'Rooms';
+
+  @override
+  String org_desk(Object value) {
+    return 'Desk: $value';
+  }
+
+  @override
+  String org_current_task(Object value) {
+    return 'Current task: $value';
+  }
+
+  @override
+  String org_tasks_open(Object value) {
+    return 'Open tasks: $value';
+  }
+
+  @override
+  String org_rating(Object value) {
+    return 'Rating: $value';
+  }
+
+  @override
+  String get org_tools_title => 'Tools';
+
+  @override
+  String get org_projects_title => 'Projects';
+
+  @override
+  String get records_title => 'Records';
+
+  @override
+  String get records_decisions_title => 'HQ decisions';
+
+  @override
+  String get records_decisions_empty => 'No decisions recorded';
+
+  @override
+  String get records_decision_not_found => 'Decision not found';
+
+  @override
+  String get records_decision_rationale => 'Rationale';
+
+  @override
+  String records_decision_effective(Object value) {
+    return 'Effective date: $value';
+  }
+
+  @override
+  String records_decision_created(Object value) {
+    return 'Created: $value';
+  }
+
+  @override
+  String get records_releases_title => 'Releases';
+
+  @override
+  String get records_releases_empty => 'No releases recorded';
+
+  @override
+  String get records_checklist_title => 'Checklist';
+
+  @override
+  String get records_checklist_empty => 'No checklist items recorded';
+
+  @override
+  String records_checklist_how(Object value) {
+    return 'Verify: $value';
+  }
+
+  @override
+  String get records_project_teacher => 'Mister';
+
+  @override
+  String get records_project_nounou => 'Nounou';
+
+  @override
+  String get records_project_pgos => 'Owais';
+
+  @override
+  String get records_project_aiba => 'AIBA';
+
+  @override
+  String get records_status_done => 'Done';
+
+  @override
+  String get records_status_partial => 'Partial';
+
+  @override
+  String get records_status_not_started => 'Not started';
+
+  @override
+  String get records_status_na => 'N/A';
+
+  @override
+  String get records_status_not_evaluated => 'Not evaluated yet';
+
+  @override
+  String get records_log_title => 'Records log';
+
+  @override
+  String get records_log_empty => 'No records yet';
+
+  @override
+  String get records_ledger_title => 'Ledger';
+
+  @override
+  String get records_ledger_empty => 'The ledger is empty';
+
+  @override
+  String get records_ledger_chain_linked => 'Chain linkage intact';
+
+  @override
+  String records_ledger_chain_broken(Object value) {
+    return 'Chain linkage broken at entry $value';
+  }
+
+  @override
+  String records_ledger_count(Object value) {
+    return 'Entries: $value';
+  }
+
+  @override
+  String get records_ledger_chain_note =>
+      'The local check only verifies that each entry links to its predecessor — recomputing the hashes (SHA-256) happens in the data generation pipeline, and raw hashes are never displayed (same rule as the web)';
+
+  @override
+  String records_ledger_seq(Object value) {
+    return 'Entry #$value';
+  }
+
+  @override
+  String get records_sprints_title => 'Sprints';
+
+  @override
+  String get records_sprints_empty => 'No sprints recorded';
+
+  @override
+  String records_sprint_points(Object value) {
+    return 'Points: $value';
+  }
+
+  @override
+  String get records_sprint_items_empty => 'No items in this sprint';
 }

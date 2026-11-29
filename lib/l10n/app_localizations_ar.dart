@@ -288,6 +288,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get more_environments => 'البيئات';
 
   @override
+  String get more_org => 'التنظيم';
+
+  @override
+  String get more_records => 'السجل';
+
+  @override
   String get more_about => 'عن التطبيق';
 
   @override
@@ -519,4 +525,171 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notifications_device_note =>
       'القراءة والتفضيلات مرتبطة بجهاز مسجّل في نظام الويب — هذا التطبيق بلا تسجيل جهاز بعد';
+
+  @override
+  String get org_title => 'التنظيم والمقر';
+
+  @override
+  String get org_structure_tab => 'هيكل الشركة';
+
+  @override
+  String get org_office_tab => 'المقر';
+
+  @override
+  String get org_empty_structure => 'لا أقسام مسجلة في هيكل الشركة';
+
+  @override
+  String get org_empty_office => 'لا أقسام مسجلة في المقر';
+
+  @override
+  String get org_no_department => 'بدون قسم';
+
+  @override
+  String get org_no_group => 'بدون مجموعة';
+
+  @override
+  String get org_rooms_title => 'الغرف';
+
+  @override
+  String org_desk(Object value) {
+    return 'المكتب: $value';
+  }
+
+  @override
+  String org_current_task(Object value) {
+    return 'المهمة الحالية: $value';
+  }
+
+  @override
+  String org_tasks_open(Object value) {
+    return 'مهام مفتوحة: $value';
+  }
+
+  @override
+  String org_rating(Object value) {
+    return 'التقييم: $value';
+  }
+
+  @override
+  String get org_tools_title => 'الأدوات';
+
+  @override
+  String get org_projects_title => 'المشاريع';
+
+  @override
+  String get records_title => 'السجل';
+
+  @override
+  String get records_decisions_title => 'قرارات المقر';
+
+  @override
+  String get records_decisions_empty => 'لا قرارات مسجلة';
+
+  @override
+  String get records_decision_not_found => 'القرار غير موجود';
+
+  @override
+  String get records_decision_rationale => 'المسوّغ';
+
+  @override
+  String records_decision_effective(Object value) {
+    return 'تاريخ السريان: $value';
+  }
+
+  @override
+  String records_decision_created(Object value) {
+    return 'أُنشئ: $value';
+  }
+
+  @override
+  String get records_releases_title => 'الإصدارات';
+
+  @override
+  String get records_releases_empty => 'لا إصدارات مسجلة';
+
+  @override
+  String get records_checklist_title => 'قائمة الفحص';
+
+  @override
+  String get records_checklist_empty => 'لا بنود فحص مسجلة';
+
+  @override
+  String records_checklist_how(Object value) {
+    return 'التحقق: $value';
+  }
+
+  @override
+  String get records_project_teacher => 'مستر';
+
+  @override
+  String get records_project_nounou => 'نونو';
+
+  @override
+  String get records_project_pgos => 'اوس';
+
+  @override
+  String get records_project_aiba => 'AIBA';
+
+  @override
+  String get records_status_done => 'منجز';
+
+  @override
+  String get records_status_partial => 'جزئي';
+
+  @override
+  String get records_status_not_started => 'لم يبدأ';
+
+  @override
+  String get records_status_na => 'لا ينطبق';
+
+  @override
+  String get records_status_not_evaluated => 'لم يُقيّم بعد';
+
+  @override
+  String get records_log_title => 'السجلات';
+
+  @override
+  String get records_log_empty => 'لا سجلات بعد';
+
+  @override
+  String get records_ledger_title => 'الدفتر';
+
+  @override
+  String get records_ledger_empty => 'الدفتر فارغ';
+
+  @override
+  String get records_ledger_chain_linked => 'ترابط السلسلة سليم';
+
+  @override
+  String records_ledger_chain_broken(Object value) {
+    return 'كسر في الترابط عند القيد $value';
+  }
+
+  @override
+  String records_ledger_count(Object value) {
+    return 'عدد القيود: $value';
+  }
+
+  @override
+  String get records_ledger_chain_note =>
+      'الفحص المحلي يتحقق من ترابط كل قيد بسابقه فقط — إعادة حساب البصمات (SHA-256) تتم وقت توليد البيانات في خط الأنابيب، والبصمات الخام لا تُعرض (نفس قاعدة الويب)';
+
+  @override
+  String records_ledger_seq(Object value) {
+    return 'قيد #$value';
+  }
+
+  @override
+  String get records_sprints_title => 'السبرنتات';
+
+  @override
+  String get records_sprints_empty => 'لا سبرنتات مسجلة';
+
+  @override
+  String records_sprint_points(Object value) {
+    return 'النقاط: $value';
+  }
+
+  @override
+  String get records_sprint_items_empty => 'لا بنود في هذا السبرنت';
 }
