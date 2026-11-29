@@ -14,6 +14,7 @@ class FakeProjectsRepository implements ProjectsRepository {
   static final List<PgosProject> _defaultProjects = <PgosProject>[
     PgosProject(
       id: '11111111-1111-1111-1111-111111111111',
+      linearId: 'P-3A-5',
       name: 'مستر',
       summary: 'منصة المدرس',
       statusName: 'نشط',
@@ -22,6 +23,7 @@ class FakeProjectsRepository implements ProjectsRepository {
     ),
     PgosProject(
       id: '22222222-2222-2222-2222-222222222222',
+      linearId: 'P-3A-8',
       name: 'نونو',
       summary: 'إدارة الحضانات',
       statusName: 'نشط',
@@ -30,19 +32,52 @@ class FakeProjectsRepository implements ProjectsRepository {
     ),
   ];
 
+  /// متسقة مع FakeDashboardRepository: مشروعان + صف COMPANY التجميعي.
   static final List<ProjectHealth> _defaultHealth = <ProjectHealth>[
     ProjectHealth(
       id: 'h1',
-      projectRef: 'mister',
+      projectRef: 'P-3A-5',
       projectName: 'مستر',
-      weekStart: DateTime.utc(2026, 11, 24),
-      phaseLabel: 'فيز 2',
+      weekStart: DateTime.utc(2026, 11, 23),
+      phaseLabel: 'Phase 2',
       phasePct: 85,
       weeklyDeltaPp: 2,
       completedWeek: 3,
       completed3d: 1,
+      sprintDone: 5,
+      sprintTotal: 7,
       health: HealthLevel.green,
       healthReason: 'على المسار',
+      computedAt: DateTime.utc(2026, 11, 29),
+    ),
+    ProjectHealth(
+      id: 'h2',
+      projectRef: 'P-3A-8',
+      projectName: 'نونو',
+      weekStart: DateTime.utc(2026, 11, 23),
+      phaseLabel: 'Phase 2',
+      phasePct: 73,
+      weeklyDeltaPp: -1,
+      completedWeek: 2,
+      completed3d: 0,
+      sprintDone: 4,
+      sprintTotal: 5,
+      health: HealthLevel.red,
+      healthReason: 'متأخر',
+      computedAt: DateTime.utc(2026, 11, 29),
+    ),
+    ProjectHealth(
+      id: 'h0',
+      projectRef: 'COMPANY',
+      projectName: 'الشركة ككل',
+      weekStart: DateTime.utc(2026, 11, 23),
+      phasePct: 79,
+      completedWeek: 5,
+      completed3d: 1,
+      sprintDone: 9,
+      sprintTotal: 12,
+      health: HealthLevel.green,
+      healthReason: 'تجميع',
       computedAt: DateTime.utc(2026, 11, 29),
     ),
   ];

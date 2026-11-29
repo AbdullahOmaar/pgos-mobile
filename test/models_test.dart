@@ -186,5 +186,97 @@ void main() {
       expect(kpis.avgPhasePct, closeTo(79, 0.01));
       expect(kpis.sprintRate, closeTo(0.75, 0.001));
     });
+
+    test('صف COMPANY يُستبعد من المجاميع ويُقرأ منفصلًا', () {
+      final rows = <ProjectHealth>[
+        ProjectHealth(
+          id: 'h1',
+          projectRef: 'mister',
+          projectName: 'مستر',
+          weekStart: DateTime.utc(2026, 11, 24),
+          phasePct: 80,
+          completedWeek: 10,
+          completed3d: 2,
+          sprintDone: 5,
+          sprintTotal: 10,
+          health: HealthLevel.green,
+          healthReason: 'على المسار',
+          computedAt: DateTime.utc(2026, 11, 29),
+        ),
+        ProjectHealth(
+          id: 'h0',
+          projectRef: 'COMPANY',
+          projectName: 'الشركة ككل',
+          weekStart: DateTime.utc(2026, 11, 24),
+          phasePct: 80,
+          completedWeek: 10,
+          completed3d: 2,
+          sprintDone: 5,
+          sprintTotal: 10,
+          health: HealthLevel.green,
+          healthReason: 'تجميع',
+          computedAt: DateTime.utc(2026, 11, 29),
+        ),
+      ];
+      final kpis = CompanyKpis.fromHealthRows(rows);
+      expect(kpis.totalProjects, 1);
+      expect(kpis.completedThisWeek, 10);
+      expect(kpis.healthGreen, 1);
+      expect(CompanyKpis.companyRow(rows)?.projectRef, 'COMPANY');
+      expect(CompanyKpis.companyRow(<ProjectHealth>[rows.first]), isNull);
+    });
+  });
+
+  group('GuardAlert.fromJson', () {
+    test('يقرأ صفًا حقيقيًا بلا project_ref', () {
+      final alert = GuardAlert.fromJson(<String, dynamic>{
+        'id': 'a1',
+        'kind': 'stale_sync',
+        'message': 'المزامنة متأخرة',
+        'status': 'open',
+        'resolved_at': null,
+        'created_at': '2026-11-29T10:00:00Z',
+      });
+      expect(alert.isOpen, isTrue);
+      expect(alert.kind, 'stale_sync');
+    });
+  });
+
+  group('SyncRunInfo.fromJson', () {
+    test('الحالة الناجحة success وعمود الخطأ error_message', () {
+      final run = SyncRunInfo.fromJson(<String, dynamic>{
+        'id': 's1',
+        'source': 'linear',
+        'status': 'success',
+        'projects_count': 9,
+        'issues_count': 593,
+        'started_at': '2026-11-29T11:54:41Z',
+        'finished_at': '2026-11-29T11:54:42Z',
+        'error_message': null,
+      });
+      expect(run.isOk, isTrue);
+      expect(run.projectsCount, 9);
+      expect(run.errorMessage, isNull);
+    });
+  });
+
+  group('ProductionRegistryEntry.fromJson', () {
+    test('يقرأ صفًا حقيقيًا بالأعمدة الفعلية', () {
+      final entry = ProductionRegistryEntry.fromJson(<String, dynamic>{
+        'project_ref': 'P-3A-5',
+        'short': 'mister',
+        'name': 'مستر',
+        'url': 'https://teacher-app-prod.pages.dev',
+        'status': 'live',
+        'version': '1.2.0',
+        'screen': 'web',
+        'sort_order': 1,
+        'created_at': '2026-01-01T00:00:00Z',
+        'updated_at': '2026-11-29T00:00:00Z',
+      });
+      expect(entry.projectRef, 'P-3A-5');
+      expect(entry.name, 'مستر');
+      expect(entry.status, 'live');
+    });
   });
 }

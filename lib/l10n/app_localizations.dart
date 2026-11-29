@@ -361,6 +361,282 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أهلًا برجوعك يا مالك'**
   String get auth_welcome_back;
+
+  /// No description provided for @health_green.
+  ///
+  /// In ar, this message translates to:
+  /// **'سليمة'**
+  String get health_green;
+
+  /// No description provided for @health_yellow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج متابعة'**
+  String get health_yellow;
+
+  /// No description provided for @health_red.
+  ///
+  /// In ar, this message translates to:
+  /// **'متعثرة'**
+  String get health_red;
+
+  /// No description provided for @home_kpi_projects.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاريع'**
+  String get home_kpi_projects;
+
+  /// No description provided for @home_kpi_completed_week.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنجز هذا الأسبوع'**
+  String get home_kpi_completed_week;
+
+  /// No description provided for @home_kpi_completed_3d.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنجز آخر 3 أيام'**
+  String get home_kpi_completed_3d;
+
+  /// No description provided for @home_kpi_sprint.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبرنت'**
+  String get home_kpi_sprint;
+
+  /// No description provided for @home_kpi_phase.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط المرحلة'**
+  String get home_kpi_phase;
+
+  /// No description provided for @home_alerts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات الحارس'**
+  String get home_alerts;
+
+  /// No description provided for @home_alerts_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تنبيهات مفتوحة'**
+  String get home_alerts_empty;
+
+  /// No description provided for @home_last_sync.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة'**
+  String get home_last_sync;
+
+  /// No description provided for @home_sync_never.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مزامنة مسجلة بعد'**
+  String get home_sync_never;
+
+  /// No description provided for @home_sync_failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة فشلت'**
+  String get home_sync_failed;
+
+  /// No description provided for @projects_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مشاريع في مصدر البيانات الحالي'**
+  String get projects_empty;
+
+  /// No description provided for @projects_no_health.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا صحة مسجلة'**
+  String get projects_no_health;
+
+  /// No description provided for @projects_completed_week.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنجز هذا الأسبوع: {count}'**
+  String projects_completed_week(Object count);
+
+  /// No description provided for @project_detail_health.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحة المشروع'**
+  String get project_detail_health;
+
+  /// No description provided for @project_detail_lifecycle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورة الحياة'**
+  String get project_detail_lifecycle;
+
+  /// No description provided for @project_detail_issues.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنود المشروع'**
+  String get project_detail_issues;
+
+  /// No description provided for @project_detail_no_health.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا صحة مسجلة لهذا المشروع بعد'**
+  String get project_detail_no_health;
+
+  /// No description provided for @project_detail_not_found.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع غير موجود'**
+  String get project_detail_not_found;
+
+  /// No description provided for @issues_search_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالعنوان…'**
+  String get issues_search_hint;
+
+  /// No description provided for @issues_tab_all.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get issues_tab_all;
+
+  /// No description provided for @issues_tab_open.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة'**
+  String get issues_tab_open;
+
+  /// No description provided for @issues_tab_done.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتملة'**
+  String get issues_tab_done;
+
+  /// No description provided for @issues_tab_canceled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغاة'**
+  String get issues_tab_canceled;
+
+  /// No description provided for @issues_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بنود مطابقة'**
+  String get issues_empty;
+
+  /// No description provided for @issues_load_more.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get issues_load_more;
+
+  /// No description provided for @issues_not_found.
+  ///
+  /// In ar, this message translates to:
+  /// **'البند غير موجود'**
+  String get issues_not_found;
+
+  /// No description provided for @issues_events.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحداث'**
+  String get issues_events;
+
+  /// No description provided for @issues_events_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أحداث مسجلة لهذا البند'**
+  String get issues_events_empty;
+
+  /// No description provided for @issues_priority.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأولوية: {value}'**
+  String issues_priority(Object value);
+
+  /// No description provided for @issues_assignee.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسند إليه: {value}'**
+  String issues_assignee(Object value);
+
+  /// No description provided for @issues_due.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستحقاق: {value}'**
+  String issues_due(Object value);
+
+  /// No description provided for @lifecycle_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا خطوات مسجلة'**
+  String get lifecycle_empty;
+
+  /// No description provided for @lifecycle_progress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total} مكتملة'**
+  String lifecycle_progress(Object done, Object total);
+
+  /// No description provided for @lifecycle_done.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتملة'**
+  String get lifecycle_done;
+
+  /// No description provided for @lifecycle_pending.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلّقة'**
+  String get lifecycle_pending;
+
+  /// No description provided for @lifecycle_na.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تنطبق'**
+  String get lifecycle_na;
+
+  /// No description provided for @env_registry.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الإنتاج'**
+  String get env_registry;
+
+  /// No description provided for @env_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بيئات مسجلة'**
+  String get env_empty;
+
+  /// No description provided for @env_registry_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إدخالات في سجل الإنتاج'**
+  String get env_registry_empty;
+
+  /// No description provided for @more_lifecycle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورة الحياة'**
+  String get more_lifecycle;
+
+  /// No description provided for @more_environments.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيئات'**
+  String get more_environments;
+
+  /// No description provided for @more_about.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن التطبيق'**
+  String get more_about;
+
+  /// No description provided for @more_sign_out.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get more_sign_out;
 }
 
 class _AppLocalizationsDelegate

@@ -21,10 +21,10 @@ class SupabaseDashboardRepository extends RepositoryBase
       'completed_3d, sprint_done, sprint_total, sprint_pct, health, '
       'health_reason, computed_at';
   static const String _alertColumns =
-      'id, kind, message, project_ref, status, resolved_at, created_at';
+      'id, kind, message, status, resolved_at, created_at';
   static const String _syncColumns =
       'id, source, status, projects_count, issues_count, started_at, '
-      'finished_at, error';
+      'finished_at, error_message';
 
   @override
   Future<CachedPage<ProjectHealth>> latestHealth({bool forceRefresh = false}) {

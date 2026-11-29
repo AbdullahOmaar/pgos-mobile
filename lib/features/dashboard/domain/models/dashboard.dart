@@ -29,7 +29,10 @@ class CompanyKpis {
     int sprintTotal = 0;
     double phaseSum = 0;
     int phaseCount = 0;
+    int projectCount = 0;
     for (final row in rows) {
+      if (row.projectRef == 'COMPANY') continue;
+      projectCount++;
       switch (row.health) {
         case HealthLevel.green:
           green++;
@@ -48,7 +51,7 @@ class CompanyKpis {
       }
     }
     return CompanyKpis(
-      totalProjects: rows.length,
+      totalProjects: projectCount,
       healthGreen: green,
       healthYellow: yellow,
       healthRed: red,
@@ -74,8 +77,20 @@ class CompanyKpis {
     if (sprintTotal == 0) return 0;
     return sprintDone / sprintTotal;
   }
+
+  /// صف تجميع الشركة — يُعرض كبطاقة مستقلة «الشركة ككل» ولا يدخل أي مجموع
+  /// (قيمه مجموع صفوف المشاريع نفسها — إدخاله يضاعف العدّ؛ متحقق حيًا
+  /// 2026-11-29: completed_week للشركة 184 = مجموع المشاريع السبعة).
+  static ProjectHealth? companyRow(List<ProjectHealth> rows) {
+    for (final row in rows) {
+      if (row.projectRef == 'COMPANY') return row;
+    }
+    return null;
+  }
 }
 
+/// تنبيه حارس — الأعمدة حرفية من `pgos_guard_alerts` (متحقق حيًا
+/// 2026-11-29): بلا `project_ref` — اختيارها كان يكسر الاستعلام كله بـ400.
 class GuardAlert {
   const GuardAlert({
     required this.id,
@@ -83,7 +98,6 @@ class GuardAlert {
     required this.message,
     required this.status,
     required this.createdAt,
-    this.projectRef,
     this.resolvedAt,
   });
 
@@ -92,7 +106,6 @@ class GuardAlert {
       id: json['id'] as String,
       kind: json['kind'] as String,
       message: json['message'] as String,
-      projectRef: json['project_ref'] as String?,
       status: json['status'] as String,
       resolvedAt: json['resolved_at'] == null
           ? null
@@ -104,7 +117,6 @@ class GuardAlert {
   final String id;
   final String kind;
   final String message;
-  final String? projectRef;
   final String status;
   final DateTime? resolvedAt;
   final DateTime createdAt;
@@ -112,6 +124,8 @@ class GuardAlert {
   bool get isOpen => status == 'open';
 }
 
+/// آخر مزامنة — الأعمدة حرفية من `pgos_sync_runs` (متحقق حيًا 2026-11-29):
+/// الحالة الناجحة `success` مش `ok`، وعمود الخطأ `error_message` مش `error`.
 class SyncRunInfo {
   const SyncRunInfo({
     required this.id,
@@ -121,7 +135,7 @@ class SyncRunInfo {
     required this.issuesCount,
     required this.startedAt,
     this.finishedAt,
-    this.error,
+    this.errorMessage,
   });
 
   factory SyncRunInfo.fromJson(Map<String, dynamic> json) {
@@ -135,7 +149,7 @@ class SyncRunInfo {
       finishedAt: json['finished_at'] == null
           ? null
           : DateTime.parse(json['finished_at'] as String),
-      error: json['error'] as String?,
+      errorMessage: json['error_message'] as String?,
     );
   }
 
@@ -146,7 +160,7 @@ class SyncRunInfo {
   final int issuesCount;
   final DateTime startedAt;
   final DateTime? finishedAt;
-  final String? error;
+  final String? errorMessage;
 
-  bool get isOk => status == 'ok';
+  bool get isOk => status == 'success';
 }

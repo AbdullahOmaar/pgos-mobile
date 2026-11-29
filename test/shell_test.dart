@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pgos/core/data/providers.dart';
 import 'package:pgos/core/router/app_router.dart';
 import 'package:pgos/core/theme/app_theme.dart';
 import 'package:pgos/features/auth/data/auth_providers.dart';
 import 'package:pgos/features/auth/data/auth_repository.dart';
+import 'package:pgos/features/dashboard/data/fake/fake_dashboard_repository.dart';
+import 'package:pgos/features/environments/data/fake/fake_environments_repository.dart';
+import 'package:pgos/features/issues/data/fake/fake_issues_repository.dart';
+import 'package:pgos/features/lifecycle/data/fake/fake_lifecycle_repository.dart';
+import 'package:pgos/features/projects/data/fake/fake_projects_repository.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 import 'package:pgos/main.dart';
 
@@ -44,32 +50,96 @@ void main() {
     expect(find.text('تسجيل الدخول'), findsOneWidget);
   });
 
-  testWidgets('القشرة: 5 تبويبات والتنقل بينها يعرض حالة قريبًا', (
+  testWidgets('القشرة: 5 تبويبات — الحقيقية شاشات، والاختبار وحده قريبًا', (
     WidgetTester tester,
   ) async {
+    // سطح طويل (مثل pumpScreen) حتى تُبنى بطاقة الشركة تحت الطي.
+    tester.view.physicalSize = const Size(375, 1800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final gate = AuthGateNotifier(
       AuthRepository(FakeAuthGateway(signedInUserId: 'owner-uid-1')),
     );
     await gate.refresh();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: <Override>[authGateProvider.overrideWith((ref) => gate)],
+        overrides: <Override>[
+          authGateProvider.overrideWith((ref) => gate),
+          dashboardRepositoryProvider.overrideWithValue(
+            FakeDashboardRepository(),
+          ),
+          projectsRepositoryProvider.overrideWithValue(
+            FakeProjectsRepository(),
+          ),
+          issuesRepositoryProvider.overrideWithValue(
+            FakeIssuesRepository(),
+          ),
+          lifecycleRepositoryProvider.overrideWithValue(
+            const FakeLifecycleRepository(),
+          ),
+          environmentsRepositoryProvider.overrideWithValue(
+            const FakeEnvironmentsRepository(),
+          ),
+        ],
         child: const PgosApp(),
       ),
     );
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('الرئيسية'), findsWidgets);
-    expect(find.text('المشاريع'), findsOneWidget);
+    // «المشاريع» مرتان على الرئيسية: بطاقة KPI + تسمية التبويب.
+    expect(find.text('المشاريع'), findsWidgets);
     expect(find.text('البنود'), findsOneWidget);
     expect(find.text('الاختبار'), findsOneWidget);
     expect(find.text('المزيد'), findsOneWidget);
-    // كل تبويب لسه نايم = حالة «قريبًا» مصممة لا خطأ خام.
-    expect(find.text('قريبًا'), findsWidgets);
+    // الرئيسية شاشة حقيقية (P1-T6) — بلا «قريبًا» هنا.
+    expect(find.text('قريبًا'), findsNothing);
+    // بطاقة الشركة تحت الطي في سطح الاختبار الافتراضي (600px) — السطح
+    // الطويل يبنيها (ListView كسول)، بلا تمرير.
+    expect(find.text('الشركة ككل'), findsOneWidget);
 
-    // الانتقال لتبويب المشاريع.
-    await tester.tap(find.text('المشاريع'));
+    // الانتقال لتبويب المشاريع — شاشة حقيقية.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('المشاريع'),
+      ),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('قريبًا'), findsWidgets);
+    expect(find.text('مستر'), findsWidgets);
+    expect(find.text('قريبًا'), findsNothing);
+
+    // الانتقال لتبويب البنود — شاشة حقيقية.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('البنود'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('مجمّع التفكير والتخطيط'), findsOneWidget);
+    expect(find.text('قريبًا'), findsNothing);
+
+    // تبويب الاختبار وحده لسه نايم = حالة «قريبًا» مصممة لا خطأ خام.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('الاختبار'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('قريبًا'), findsOneWidget);
+
+    // تبويب المزيد — قائمة حقيقية.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('المزيد'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('دورة الحياة'), findsOneWidget);
+    expect(find.text('البيئات'), findsOneWidget);
   });
 }

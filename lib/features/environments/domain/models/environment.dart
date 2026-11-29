@@ -51,33 +51,46 @@ class PgosEnvironment {
   bool get isLive => status == 'live';
 }
 
+/// سجل الإنتاج — الأعمدة حرفية من `pgos_production_registry` (متحقق حيًا
+/// 2026-11-29): بلا `id` ولا `release_label` ولا `notes` ولا `deployed_at`.
+/// المفتاح العرضي: project_ref + short.
 class ProductionRegistryEntry {
   const ProductionRegistryEntry({
-    required this.id,
     required this.projectRef,
-    required this.releaseLabel,
+    required this.createdAt,
     required this.updatedAt,
-    this.notes,
-    this.deployedAt,
+    this.short,
+    this.name,
+    this.url,
+    this.status,
+    this.version,
+    this.screen,
+    this.sortOrder,
   });
 
   factory ProductionRegistryEntry.fromJson(Map<String, dynamic> json) {
     return ProductionRegistryEntry(
-      id: json['id'] as String,
       projectRef: json['project_ref'] as String,
-      releaseLabel: json['release_label'] as String,
-      notes: json['notes'] as String?,
-      deployedAt: json['deployed_at'] == null
-          ? null
-          : DateTime.parse(json['deployed_at'] as String),
+      short: json['short'] as String?,
+      name: json['name'] as String?,
+      url: json['url'] as String?,
+      status: json['status'] as String?,
+      version: json['version'] as String?,
+      screen: json['screen'] as String?,
+      sortOrder: json['sort_order'] as int?,
+      createdAt: DateTime.parse(json['created_at'] as String),
       updatedAt: DateTime.parse(json['updated_at'] as String),
     );
   }
 
-  final String id;
   final String projectRef;
-  final String releaseLabel;
-  final String? notes;
-  final DateTime? deployedAt;
+  final String? short;
+  final String? name;
+  final String? url;
+  final String? status;
+  final String? version;
+  final String? screen;
+  final int? sortOrder;
+  final DateTime createdAt;
   final DateTime updatedAt;
 }

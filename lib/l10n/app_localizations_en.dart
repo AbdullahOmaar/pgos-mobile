@@ -148,4 +148,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auth_welcome_back => 'Welcome back, owner';
+
+  @override
+  String get health_green => 'Healthy';
+
+  @override
+  String get health_yellow => 'Needs attention';
+
+  @override
+  String get health_red => 'At risk';
+
+  @override
+  String get home_kpi_projects => 'Projects';
+
+  @override
+  String get home_kpi_completed_week => 'Done this week';
+
+  @override
+  String get home_kpi_completed_3d => 'Done last 3 days';
+
+  @override
+  String get home_kpi_sprint => 'Sprint';
+
+  @override
+  String get home_kpi_phase => 'Avg phase';
+
+  @override
+  String get home_alerts => 'Guard alerts';
+
+  @override
+  String get home_alerts_empty => 'No open alerts';
+
+  @override
+  String get home_last_sync => 'Last sync';
+
+  @override
+  String get home_sync_never => 'No sync recorded yet';
+
+  @override
+  String get home_sync_failed => 'Last sync failed';
+
+  @override
+  String get projects_empty => 'No projects in the current data source';
+
+  @override
+  String get projects_no_health => 'No health recorded';
+
+  @override
+  String projects_completed_week(Object count) {
+    return 'Done this week: $count';
+  }
+
+  @override
+  String get project_detail_health => 'Project health';
+
+  @override
+  String get project_detail_lifecycle => 'Lifecycle';
+
+  @override
+  String get project_detail_issues => 'Project issues';
+
+  @override
+  String get project_detail_no_health =>
+      'No health recorded for this project yet';
+
+  @override
+  String get project_detail_not_found => 'Project not found';
+
+  @override
+  String get issues_search_hint => 'Search by title…';
+
+  @override
+  String get issues_tab_all => 'All';
+
+  @override
+  String get issues_tab_open => 'Open';
+
+  @override
+  String get issues_tab_done => 'Done';
+
+  @override
+  String get issues_tab_canceled => 'Canceled';
+
+  @override
+  String get issues_empty => 'No matching issues';
+
+  @override
+  String get issues_load_more => 'Load more';
+
+  @override
+  String get issues_not_found => 'Issue not found';
+
+  @override
+  String get issues_events => 'Events';
+
+  @override
+  String get issues_events_empty => 'No events recorded for this issue';
+
+  @override
+  String issues_priority(Object value) {
+    return 'Priority: $value';
+  }
+
+  @override
+  String issues_assignee(Object value) {
+    return 'Assignee: $value';
+  }
+
+  @override
+  String issues_due(Object value) {
+    return 'Due: $value';
+  }
+
+  @override
+  String get lifecycle_empty => 'No steps recorded';
+
+  @override
+  String lifecycle_progress(Object done, Object total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get lifecycle_done => 'Done';
+
+  @override
+  String get lifecycle_pending => 'Pending';
+
+  @override
+  String get lifecycle_na => 'Not applicable';
+
+  @override
+  String get env_registry => 'Production registry';
+
+  @override
+  String get env_empty => 'No environments recorded';
+
+  @override
+  String get env_registry_empty => 'No production registry entries';
+
+  @override
+  String get more_lifecycle => 'Lifecycle';
+
+  @override
+  String get more_environments => 'Environments';
+
+  @override
+  String get more_about => 'About';
+
+  @override
+  String get more_sign_out => 'Sign out';
 }

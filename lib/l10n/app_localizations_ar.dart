@@ -144,4 +144,152 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get auth_welcome_back => 'أهلًا برجوعك يا مالك';
+
+  @override
+  String get health_green => 'سليمة';
+
+  @override
+  String get health_yellow => 'تحتاج متابعة';
+
+  @override
+  String get health_red => 'متعثرة';
+
+  @override
+  String get home_kpi_projects => 'المشاريع';
+
+  @override
+  String get home_kpi_completed_week => 'أُنجز هذا الأسبوع';
+
+  @override
+  String get home_kpi_completed_3d => 'أُنجز آخر 3 أيام';
+
+  @override
+  String get home_kpi_sprint => 'السبرنت';
+
+  @override
+  String get home_kpi_phase => 'متوسط المرحلة';
+
+  @override
+  String get home_alerts => 'تنبيهات الحارس';
+
+  @override
+  String get home_alerts_empty => 'لا تنبيهات مفتوحة';
+
+  @override
+  String get home_last_sync => 'آخر مزامنة';
+
+  @override
+  String get home_sync_never => 'لا مزامنة مسجلة بعد';
+
+  @override
+  String get home_sync_failed => 'آخر مزامنة فشلت';
+
+  @override
+  String get projects_empty => 'لا مشاريع في مصدر البيانات الحالي';
+
+  @override
+  String get projects_no_health => 'بلا صحة مسجلة';
+
+  @override
+  String projects_completed_week(Object count) {
+    return 'أُنجز هذا الأسبوع: $count';
+  }
+
+  @override
+  String get project_detail_health => 'صحة المشروع';
+
+  @override
+  String get project_detail_lifecycle => 'دورة الحياة';
+
+  @override
+  String get project_detail_issues => 'بنود المشروع';
+
+  @override
+  String get project_detail_no_health => 'لا صحة مسجلة لهذا المشروع بعد';
+
+  @override
+  String get project_detail_not_found => 'المشروع غير موجود';
+
+  @override
+  String get issues_search_hint => 'ابحث بالعنوان…';
+
+  @override
+  String get issues_tab_all => 'الكل';
+
+  @override
+  String get issues_tab_open => 'مفتوحة';
+
+  @override
+  String get issues_tab_done => 'مكتملة';
+
+  @override
+  String get issues_tab_canceled => 'ملغاة';
+
+  @override
+  String get issues_empty => 'لا بنود مطابقة';
+
+  @override
+  String get issues_load_more => 'عرض المزيد';
+
+  @override
+  String get issues_not_found => 'البند غير موجود';
+
+  @override
+  String get issues_events => 'الأحداث';
+
+  @override
+  String get issues_events_empty => 'لا أحداث مسجلة لهذا البند';
+
+  @override
+  String issues_priority(Object value) {
+    return 'الأولوية: $value';
+  }
+
+  @override
+  String issues_assignee(Object value) {
+    return 'المسند إليه: $value';
+  }
+
+  @override
+  String issues_due(Object value) {
+    return 'الاستحقاق: $value';
+  }
+
+  @override
+  String get lifecycle_empty => 'لا خطوات مسجلة';
+
+  @override
+  String lifecycle_progress(Object done, Object total) {
+    return '$done من $total مكتملة';
+  }
+
+  @override
+  String get lifecycle_done => 'مكتملة';
+
+  @override
+  String get lifecycle_pending => 'معلّقة';
+
+  @override
+  String get lifecycle_na => 'لا تنطبق';
+
+  @override
+  String get env_registry => 'سجل الإنتاج';
+
+  @override
+  String get env_empty => 'لا بيئات مسجلة';
+
+  @override
+  String get env_registry_empty => 'لا إدخالات في سجل الإنتاج';
+
+  @override
+  String get more_lifecycle => 'دورة الحياة';
+
+  @override
+  String get more_environments => 'البيئات';
+
+  @override
+  String get more_about => 'عن التطبيق';
+
+  @override
+  String get more_sign_out => 'تسجيل الخروج';
 }

@@ -4,12 +4,20 @@ import 'package:pgos/app_build_info.dart';
 import 'package:pgos/core/widgets/coming_soon_view.dart';
 import 'package:pgos/features/auth/data/auth_providers.dart';
 import 'package:pgos/features/auth/ui/login_view.dart';
+import 'package:pgos/features/dashboard/ui/home_view.dart';
+import 'package:pgos/features/environments/ui/environments_view.dart';
 import 'package:pgos/features/gallery/ui/gallery_view.dart';
+import 'package:pgos/features/issues/ui/issue_detail_view.dart';
+import 'package:pgos/features/issues/ui/issues_view.dart';
+import 'package:pgos/features/lifecycle/ui/lifecycle_view.dart';
+import 'package:pgos/features/more/ui/more_view.dart';
+import 'package:pgos/features/projects/ui/project_detail_view.dart';
+import 'package:pgos/features/projects/ui/projects_view.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 
 /// التنقل التصريحي — مسارات عقود v1 (§6).
 /// القشرة: تنقل سفلي 5 تبويبات (رئيسية/مشاريع/بنود/اختبار/المزيد).
-/// الشاشات الحقيقية في P1-T6؛ لحدها كل تبويب يعرض حالة «قريبًا» المصممة.
+/// الشاشات الحقيقية في P1-T6 (الاختبار وحده لسه «قريبًا» — P2-T1).
 /// الحارس (P1-T5): بلا جلسة مالك ← /login؛ بجلسة مالك على /login أو /splash ← /home.
 GoRouter buildAppRouter(
   AuthGateNotifier gate, {
@@ -44,6 +52,30 @@ GoRouter buildAppRouter(
       path: '/gallery',
       builder: (BuildContext context, GoRouterState state) =>
           const GalleryView(),
+    ),
+    GoRoute(
+      path: '/projects/:id',
+      builder: (BuildContext context, GoRouterState state) =>
+          ProjectDetailView(
+        projectId: state.pathParameters['id']!,
+      ),
+    ),
+    GoRoute(
+      path: '/issues/:identifier',
+      builder: (BuildContext context, GoRouterState state) =>
+          IssueDetailView(
+        identifier: state.pathParameters['identifier']!,
+      ),
+    ),
+    GoRoute(
+      path: '/lifecycle',
+      builder: (BuildContext context, GoRouterState state) =>
+          const LifecycleView(),
+    ),
+    GoRoute(
+      path: '/environments',
+      builder: (BuildContext context, GoRouterState state) =>
+          const EnvironmentsView(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (
@@ -92,9 +124,7 @@ GoRouter buildAppRouter(
             GoRoute(
               path: '/home',
               builder: (BuildContext context, GoRouterState state) =>
-                  ComingSoonView(
-                title: AppLocalizations.of(context).nav_home,
-              ),
+                  const HomeView(),
             ),
           ],
         ),
@@ -103,9 +133,7 @@ GoRouter buildAppRouter(
             GoRoute(
               path: '/projects',
               builder: (BuildContext context, GoRouterState state) =>
-                  ComingSoonView(
-                title: AppLocalizations.of(context).nav_projects,
-              ),
+                  const ProjectsView(),
             ),
           ],
         ),
@@ -114,9 +142,7 @@ GoRouter buildAppRouter(
             GoRoute(
               path: '/issues',
               builder: (BuildContext context, GoRouterState state) =>
-                  ComingSoonView(
-                title: AppLocalizations.of(context).nav_issues,
-              ),
+                  IssuesView(projectId: state.extra as String?),
             ),
           ],
         ),
@@ -136,9 +162,7 @@ GoRouter buildAppRouter(
             GoRoute(
               path: '/more',
               builder: (BuildContext context, GoRouterState state) =>
-                  ComingSoonView(
-                title: AppLocalizations.of(context).nav_more,
-              ),
+                  const MoreView(),
             ),
           ],
         ),

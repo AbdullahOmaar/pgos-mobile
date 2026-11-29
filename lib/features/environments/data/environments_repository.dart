@@ -22,7 +22,8 @@ class SupabaseEnvironmentsRepository extends RepositoryBase
       'id, project_ref, env_key, env_label, url, hosting, version, '
       'last_deploy_at, status, http_code, updated_at, created_at';
   static const String _registryColumns =
-      'id, project_ref, release_label, notes, deployed_at, updated_at';
+      'project_ref, short, name, url, status, version, screen, sort_order, '
+      'created_at, updated_at';
 
   @override
   Future<CachedPage<PgosEnvironment>> listEnvironments({

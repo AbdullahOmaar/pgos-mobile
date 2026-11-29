@@ -2,6 +2,17 @@
 /// الحقول حرفية من مهاجرات `pgos_projects` و`pgos_project_health` — لا حقل مخترع.
 enum HealthLevel { green, yellow, red }
 
+/// صفوف أحدث أسبوع فقط — الريبو يرجع حتى 100 صف بلا فلتر أسبوع؛
+/// الترشيح هنا لا في كل شاشة (تحسبًا لأسابيع قادمة).
+List<ProjectHealth> latestWeekHealth(List<ProjectHealth> rows) {
+  if (rows.isEmpty) return rows;
+  var latest = rows.first.weekStart;
+  for (final row in rows) {
+    if (row.weekStart.isAfter(latest)) latest = row.weekStart;
+  }
+  return rows.where((row) => row.weekStart == latest).toList();
+}
+
 HealthLevel healthLevelFromString(String value) {
   return switch (value) {
     'green' => HealthLevel.green,
