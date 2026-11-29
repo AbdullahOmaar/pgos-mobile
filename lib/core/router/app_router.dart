@@ -10,6 +10,7 @@ import 'package:pgos/features/issues/ui/issue_detail_view.dart';
 import 'package:pgos/features/issues/ui/issues_view.dart';
 import 'package:pgos/features/lifecycle/ui/lifecycle_view.dart';
 import 'package:pgos/features/more/ui/more_view.dart';
+import 'package:pgos/features/notifications/ui/notifications_view.dart';
 import 'package:pgos/features/projects/ui/project_detail_view.dart';
 import 'package:pgos/features/projects/ui/projects_view.dart';
 import 'package:pgos/features/testing/ui/test_case_detail_view.dart';
@@ -119,6 +120,11 @@ GoRouter buildAppRouter(
           TestDefectDetailView(
         defectId: state.pathParameters['id']!,
       ),
+    ),
+    GoRoute(
+      path: '/notifications',
+      builder: (BuildContext context, GoRouterState state) =>
+          const NotificationsView(),
     ),
     GoRoute(
       path: '/testing/testers',

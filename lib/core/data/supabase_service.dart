@@ -46,6 +46,15 @@ abstract class SupabaseService {
     required String primaryKey,
     Map<String, Object?> filters = const <String, Object?>{},
   });
+
+  /// اشتراك Realtime (postgres_changes) على جداول — يبث اسم الجدول عند
+  /// أي إدراج/تحديث/حذف فيه. إلغاء اشتراك الـStream يزيل القناة.
+  /// ملحوظة موثقة (تحقق حي 2026-11-29 من pg_publication_tables):
+  /// منشور `supabase_realtime` لا يحتوي أي جدول `pgos_` حاليًا، فالأحداث
+  /// مش هتوصل خادميًا لحد ما الجداول تتضاف للمنشور (قرار خادمي عند
+  /// المدير) — الاشتراك سليم البناء وجاهز يشتغل فور الإضافة، والـpolling
+  /// الأمامي في LiveUpdateService شايل سلوك التحديث الحي لحدها.
+  Stream<String> tableChanges(List<String> tables);
 }
 
 class SupabaseServiceImpl implements SupabaseService {
@@ -169,6 +178,38 @@ class SupabaseServiceImpl implements SupabaseService {
       throw mapSupabaseError(e);
     }
   }
+
+  static int _channelSeq = 0;
+
+  @override
+  Stream<String> tableChanges(List<String> tables) {
+    late StreamController<String> controller;
+    RealtimeChannel? channel;
+    controller = StreamController<String>(
+      onListen: () {
+        // اسم قناة فريد لكل اشتراك — إعادة استخدام اسم قائم بترجع القناة
+        // القديمة وبتكرر الـcallbacks.
+        var ch = client.channel('pgos-live-${_channelSeq++}');
+        for (final table in tables) {
+          ch = ch.onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: table,
+            callback: (PostgresChangePayload _) {
+              if (!controller.isClosed) controller.add(table);
+            },
+          );
+        }
+        channel = ch..subscribe();
+      },
+      onCancel: () async {
+        final ch = channel;
+        channel = null;
+        if (ch != null) await client.removeChannel(ch);
+      },
+    );
+    return controller.stream;
+  }
 }
 
 /// خطأ اختبار: خدمة بلا شبكة — لاختبار حارس الفراغ (كاش قديم / خطأ بلا كاش).
@@ -226,5 +267,12 @@ class OfflineSupabaseService implements SupabaseService {
     Map<String, Object?> filters = const <String, Object?>{},
   }) {
     return Stream<List<Map<String, dynamic>>>.error(AppError.network());
+  }
+
+  @override
+  Stream<String> tableChanges(List<String> tables) {
+    // بلا شبكة = بلا أحداث — Stream فاضي لا خطأ (الـpolling كمان متوقف
+    // ضمنيًا لأن نداءاته هتفشل وتتعامل معها الشاشات بحارس الفراغ).
+    return const Stream<String>.empty();
   }
 }

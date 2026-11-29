@@ -85,6 +85,11 @@ class RecordingSupabaseService implements SupabaseService {
   }) {
     return Stream<List<Map<String, dynamic>>>.error(AppError.network());
   }
+
+  @override
+  Stream<String> tableChanges(List<String> tables) {
+    return const Stream<String>.empty();
+  }
 }
 
 Map<String, dynamic> issueRowJson({String statusType = 'started'}) {

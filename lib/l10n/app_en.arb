@@ -153,5 +153,13 @@
   "actions_close_defect": "Close defect",
   "actions_resolve_guard_alert": "Resolve alert",
   "actions_close_defect_evidence_note": "Closing requires merge evidence: the PR number and the merge commit in the same step",
-  "actions_not_available": "This action is not available yet"
+  "actions_not_available": "This action is not available yet",
+  "notifications_title": "Notifications",
+  "notifications_empty": "No notifications yet",
+  "notifications_load_more": "Show more",
+  "notifications_mark_all_read": "Mark all as read",
+  "notifications_types_title": "Notification types",
+  "notifications_type_active": "Active",
+  "notifications_type_inactive": "Inactive",
+  "notifications_device_note": "Read state and preferences are tied to a device registered in the web system — this app has no registered device yet"
 }

@@ -499,4 +499,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actions_not_available => 'This action is not available yet';
+
+  @override
+  String get notifications_title => 'Notifications';
+
+  @override
+  String get notifications_empty => 'No notifications yet';
+
+  @override
+  String get notifications_load_more => 'Show more';
+
+  @override
+  String get notifications_mark_all_read => 'Mark all as read';
+
+  @override
+  String get notifications_types_title => 'Notification types';
+
+  @override
+  String get notifications_type_active => 'Active';
+
+  @override
+  String get notifications_type_inactive => 'Inactive';
+
+  @override
+  String get notifications_device_note =>
+      'Read state and preferences are tied to a device registered in the web system — this app has no registered device yet';
 }

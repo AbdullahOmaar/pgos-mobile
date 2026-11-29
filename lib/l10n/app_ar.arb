@@ -153,5 +153,13 @@
   "actions_close_defect": "إقفال العيب",
   "actions_resolve_guard_alert": "حل التنبيه",
   "actions_close_defect_evidence_note": "الإقفال يتطلب دليل دمج إلزاميًا: رقم الـPR وكوميت الدمج في نفس الخطوة",
-  "actions_not_available": "هذا الإجراء غير متاح بعد"
+  "actions_not_available": "هذا الإجراء غير متاح بعد",
+  "notifications_title": "الإشعارات",
+  "notifications_empty": "لا إشعارات بعد",
+  "notifications_load_more": "عرض المزيد",
+  "notifications_mark_all_read": "تعليم الكل كمقروء",
+  "notifications_types_title": "أنواع الإشعارات",
+  "notifications_type_active": "مفعّل",
+  "notifications_type_inactive": "غير مفعّل",
+  "notifications_device_note": "القراءة والتفضيلات مرتبطة بجهاز مسجّل في نظام الويب — هذا التطبيق بلا تسجيل جهاز بعد"
 }

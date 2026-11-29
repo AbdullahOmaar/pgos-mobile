@@ -110,6 +110,11 @@ class MemorySupabaseService implements SupabaseService {
   }) async* {
     yield await select(table, columns: columns, filters: filters);
   }
+
+  @override
+  Stream<String> tableChanges(List<String> tables) {
+    return const Stream<String>.empty();
+  }
 }
 
 Map<String, dynamic> issueRow(String identifier,

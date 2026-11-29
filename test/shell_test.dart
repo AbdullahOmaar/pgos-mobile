@@ -11,6 +11,7 @@ import 'package:pgos/features/dashboard/data/fake/fake_dashboard_repository.dart
 import 'package:pgos/features/environments/data/fake/fake_environments_repository.dart';
 import 'package:pgos/features/issues/data/fake/fake_issues_repository.dart';
 import 'package:pgos/features/lifecycle/data/fake/fake_lifecycle_repository.dart';
+import 'package:pgos/features/notifications/data/fake/fake_notifications_repository.dart';
 import 'package:pgos/features/projects/data/fake/fake_projects_repository.dart';
 import 'package:pgos/features/testing/data/fake/fake_testing_repository.dart';
 import 'package:pgos/l10n/app_localizations.dart';
@@ -84,6 +85,9 @@ void main() {
           ),
           testingRepositoryProvider.overrideWithValue(
             FakeTestingRepository(),
+          ),
+          notificationsRepositoryProvider.overrideWithValue(
+            FakeNotificationsRepository(),
           ),
         ],
         child: const PgosApp(),

@@ -1003,6 +1003,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذا الإجراء غير متاح بعد'**
   String get actions_not_available;
+
+  /// No description provided for @notifications_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notifications_title;
+
+  /// No description provided for @notifications_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إشعارات بعد'**
+  String get notifications_empty;
+
+  /// No description provided for @notifications_load_more.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get notifications_load_more;
+
+  /// No description provided for @notifications_mark_all_read.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم الكل كمقروء'**
+  String get notifications_mark_all_read;
+
+  /// No description provided for @notifications_types_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنواع الإشعارات'**
+  String get notifications_types_title;
+
+  /// No description provided for @notifications_type_active.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّل'**
+  String get notifications_type_active;
+
+  /// No description provided for @notifications_type_inactive.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مفعّل'**
+  String get notifications_type_inactive;
+
+  /// No description provided for @notifications_device_note.
+  ///
+  /// In ar, this message translates to:
+  /// **'القراءة والتفضيلات مرتبطة بجهاز مسجّل في نظام الويب — هذا التطبيق بلا تسجيل جهاز بعد'**
+  String get notifications_device_note;
 }
 
 class _AppLocalizationsDelegate

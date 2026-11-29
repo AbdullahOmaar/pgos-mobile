@@ -9,6 +9,8 @@ import 'package:pgos/features/dashboard/data/dashboard_repository.dart';
 import 'package:pgos/features/environments/data/environments_repository.dart';
 import 'package:pgos/features/issues/data/issues_repository.dart';
 import 'package:pgos/features/lifecycle/data/lifecycle_repository.dart';
+import 'package:pgos/features/notifications/data/live_update_service.dart';
+import 'package:pgos/features/notifications/data/notifications_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
 import 'package:pgos/features/testing/data/testing_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -83,4 +85,19 @@ final actionsRepositoryProvider = Provider<ActionsRepository>((ref) {
 
 final actionsAvailabilityProvider = Provider<ActionsAvailability>((ref) {
   return const ActionsAvailability();
+});
+
+final notificationsRepositoryProvider =
+    Provider<NotificationsRepository>((ref) {
+  return SupabaseNotificationsRepository(
+    ref.watch(supabaseServiceProvider),
+    ref.watch(localCacheServiceProvider),
+  );
+});
+
+/// خدمة التحديث الحي (P2-T3) — بتتبني بس ولا بتشتغل إلا لما المفعّل
+/// (في notifications_providers) ينادي start؛ القشرة بتفعّلها عند توفر
+/// الإعدادات فقط، فالاختبارات بلا مؤقّتات ولا اشتراكات حقيقية.
+final liveUpdateServiceProvider = Provider<LiveUpdateService>((ref) {
+  return SupabaseLiveUpdateService(ref.watch(supabaseServiceProvider));
 });

@@ -10,6 +10,7 @@ import 'package:pgos/core/theme/app_theme.dart';
 import 'package:pgos/core/theme/appearance_providers.dart';
 import 'package:pgos/features/auth/data/auth_providers.dart';
 import 'package:pgos/features/auth/ui/app_lock_view.dart';
+import 'package:pgos/features/notifications/ui/notifications_providers.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -85,6 +86,13 @@ class _PgosAppState extends ConsumerState<PgosApp>
 
   @override
   Widget build(BuildContext context) {
+    // التحديث الحي (P2-T3): يُفعَّل بس لما الإعدادات متوفرة (Supabase
+    // مهيأ فعليًا في main) — isConfigured ثابت وقت الترجمة فالمراقبة
+    // مستقرة بين البناءات. في الاختبارات isConfigured = false فلا
+    // مؤقّتات ولا اشتراكات حقيقية أبدًا.
+    if (AppConfig.isConfigured) {
+      ref.watch(liveUpdatesActivatorProvider);
+    }
     final app = MaterialApp.router(
       routerConfig: _router,
       locale: ref.watch(localeProvider),

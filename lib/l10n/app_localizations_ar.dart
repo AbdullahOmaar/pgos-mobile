@@ -494,4 +494,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actions_not_available => 'هذا الإجراء غير متاح بعد';
+
+  @override
+  String get notifications_title => 'الإشعارات';
+
+  @override
+  String get notifications_empty => 'لا إشعارات بعد';
+
+  @override
+  String get notifications_load_more => 'عرض المزيد';
+
+  @override
+  String get notifications_mark_all_read => 'تعليم الكل كمقروء';
+
+  @override
+  String get notifications_types_title => 'أنواع الإشعارات';
+
+  @override
+  String get notifications_type_active => 'مفعّل';
+
+  @override
+  String get notifications_type_inactive => 'غير مفعّل';
+
+  @override
+  String get notifications_device_note =>
+      'القراءة والتفضيلات مرتبطة بجهاز مسجّل في نظام الويب — هذا التطبيق بلا تسجيل جهاز بعد';
 }
