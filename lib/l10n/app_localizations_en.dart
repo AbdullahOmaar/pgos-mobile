@@ -87,4 +87,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_title => 'Settings';
+
+  @override
+  String get auth_biometric_prompt => 'Confirm your identity to unlock the app';
+
+  @override
+  String get auth_biometric_unlock => 'Unlock with fingerprint or face';
+
+  @override
+  String get auth_email => 'Email';
+
+  @override
+  String get auth_email_not_confirmed =>
+      'This email is not confirmed yet — confirm it from the confirmation message';
+
+  @override
+  String get auth_forgot_password => 'Forgot your password?';
+
+  @override
+  String get auth_invalid_credentials =>
+      'Wrong credentials — check the email and password';
+
+  @override
+  String get auth_not_owner =>
+      'This is not the owner account — this app is for the owner only';
+
+  @override
+  String get auth_password => 'Password';
+
+  @override
+  String get auth_pin_confirm => 'Confirm the PIN';
+
+  @override
+  String get auth_pin_set => 'Set a PIN for the lock';
+
+  @override
+  String get auth_pin_title => 'App lock';
+
+  @override
+  String get auth_pin_wrong => 'Wrong PIN — try again';
+
+  @override
+  String get auth_reset_password => 'Reset password';
+
+  @override
+  String get auth_reset_sent => 'We sent a reset link to your email';
+
+  @override
+  String get auth_sign_in => 'Sign in';
+
+  @override
+  String get auth_sign_out => 'Sign out';
+
+  @override
+  String get auth_too_many_attempts =>
+      'Too many attempts — wait a bit and try again';
+
+  @override
+  String get auth_unlock => 'Unlock';
+
+  @override
+  String get auth_welcome_back => 'Welcome back, owner';
 }

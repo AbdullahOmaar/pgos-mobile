@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pgos/core/config/app_config.dart';
 import 'package:pgos/core/data/app_database.dart';
 import 'package:pgos/core/data/providers.dart';
 import 'package:pgos/core/router/app_router.dart';
 import 'package:pgos/core/theme/app_theme.dart';
 import 'package:pgos/core/theme/appearance_providers.dart';
+import 'package:pgos/features/auth/data/auth_providers.dart';
+import 'package:pgos/features/auth/ui/app_lock_view.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -33,13 +36,57 @@ Future<void> main() async {
   );
 }
 
-class PgosApp extends ConsumerWidget {
+class PgosApp extends ConsumerStatefulWidget {
   const PgosApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialApp.router(
-      routerConfig: appRouter,
+  ConsumerState<PgosApp> createState() => _PgosAppState();
+}
+
+class _PgosAppState extends ConsumerState<PgosApp>
+    with WidgetsBindingObserver {
+  late final GoRouter _router;
+  bool _locked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _router = buildAppRouter(ref.read(authGateProvider));
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkLock());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // المهلة (60 ثانية) تُحسب من وقت آخر فتح — بلا مسح عند الإيقاف:
+    // عودة سريعة لا تقفل، وغياب طويل يقفل تلقائيًا عند العودة.
+    if (state == AppLifecycleState.resumed) {
+      _checkLock();
+    }
+  }
+
+  Future<void> _checkLock() async {
+    try {
+      if (!ref.read(authGateProvider).signedIn) return;
+      final locked = await ref.read(appLockServiceProvider).isLocked;
+      if (mounted && locked != _locked) {
+        setState(() => _locked = locked);
+      }
+    } catch (_) {
+      // فشل فحص القفل (مثلًا قناة منصة غير جاهزة) = مفتوح — لا نحجب التطبيق.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = MaterialApp.router(
+      routerConfig: _router,
       locale: ref.watch(localeProvider),
       supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -52,6 +99,13 @@ class PgosApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       themeMode: ref.watch(themeModeProvider),
       debugShowCheckedModeBanner: false,
+    );
+    if (!_locked) return app;
+    return Stack(
+      children: <Widget>[
+        app,
+        AppLockView(onUnlocked: () => setState(() => _locked = false)),
+      ],
     );
   }
 }

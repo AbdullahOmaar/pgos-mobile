@@ -84,4 +84,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settings_title => 'الإعدادات';
+
+  @override
+  String get auth_biometric_prompt => 'أكّد هويتك لفتح التطبيق';
+
+  @override
+  String get auth_biometric_unlock => 'افتح بالبصمة أو الوجه';
+
+  @override
+  String get auth_email => 'البريد الإلكتروني';
+
+  @override
+  String get auth_email_not_confirmed =>
+      'البريد ده لسه مش مؤكَّد — فعّله من رسالة التأكيد';
+
+  @override
+  String get auth_forgot_password => 'نسيت كلمة المرور؟';
+
+  @override
+  String get auth_invalid_credentials =>
+      'بيانات الدخول غلط — اتأكد من البريد وكلمة المرور';
+
+  @override
+  String get auth_not_owner =>
+      'الحساب ده مش حساب المالك — التطبيق ده للمالك بس';
+
+  @override
+  String get auth_password => 'كلمة المرور';
+
+  @override
+  String get auth_pin_confirm => 'أكّد الـ PIN';
+
+  @override
+  String get auth_pin_set => 'عيّن PIN للقفل';
+
+  @override
+  String get auth_pin_title => 'قفل التطبيق';
+
+  @override
+  String get auth_pin_wrong => 'الـ PIN غلط — حاول تاني';
+
+  @override
+  String get auth_reset_password => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get auth_reset_sent => 'بعتنا رابط إعادة التعيين لبريدك';
+
+  @override
+  String get auth_sign_in => 'تسجيل الدخول';
+
+  @override
+  String get auth_sign_out => 'تسجيل الخروج';
+
+  @override
+  String get auth_too_many_attempts => 'محاولات كتير — استنى شوية وحاول تاني';
+
+  @override
+  String get auth_unlock => 'فتح';
+
+  @override
+  String get auth_welcome_back => 'أهلًا برجوعك يا مالك';
 }

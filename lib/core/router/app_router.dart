@@ -2,14 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pgos/app_build_info.dart';
 import 'package:pgos/core/widgets/coming_soon_view.dart';
+import 'package:pgos/features/auth/data/auth_providers.dart';
+import 'package:pgos/features/auth/ui/login_view.dart';
 import 'package:pgos/features/gallery/ui/gallery_view.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 
 /// التنقل التصريحي — مسارات عقود v1 (§6).
 /// القشرة: تنقل سفلي 5 تبويبات (رئيسية/مشاريع/بنود/اختبار/المزيد).
 /// الشاشات الحقيقية في P1-T6؛ لحدها كل تبويب يعرض حالة «قريبًا» المصممة.
-final GoRouter appRouter = GoRouter(
-  initialLocation: '/splash',
+/// الحارس (P1-T5): بلا جلسة مالك ← /login؛ بجلسة مالك على /login أو /splash ← /home.
+GoRouter buildAppRouter(
+  AuthGateNotifier gate, {
+  String initialLocation = '/splash',
+}) {
+  return GoRouter(
+    initialLocation: initialLocation,
+    refreshListenable: gate,
+    redirect: (BuildContext context, GoRouterState state) {
+      final location = state.matchedLocation;
+      final signedIn = gate.signedIn;
+      if (!signedIn && location != '/login' && location != '/splash') {
+        return '/login';
+      }
+      if (signedIn && (location == '/login' || location == '/splash')) {
+        return '/home';
+      }
+      return null;
+    },
   routes: <RouteBase>[
     GoRoute(
       path: '/splash',
@@ -19,7 +38,7 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/login',
       builder: (BuildContext context, GoRouterState state) =>
-          ComingSoonView(title: AppLocalizations.of(context).common_soon),
+          const LoginView(),
     ),
     GoRoute(
       path: '/gallery',
@@ -126,7 +145,8 @@ final GoRouter appRouter = GoRouter(
       ],
     ),
   ],
-);
+  );
+}
 
 class SplashView extends StatelessWidget {
   const SplashView({super.key});

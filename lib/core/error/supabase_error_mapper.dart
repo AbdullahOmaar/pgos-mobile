@@ -19,7 +19,28 @@ AppError mapSupabaseError(Object error) {
     return AppError.unknown();
   }
   if (error is AuthException) {
-    final code = error.code ?? '';
+    final code = (error.code ?? '').toLowerCase();
+    if (code.contains('invalid_login_credentials') ||
+        code.contains('invalid_credentials')) {
+      return const AppError(
+        kind: AppErrorKind.auth,
+        arbKey: 'auth_invalid_credentials',
+      );
+    }
+    if (code.contains('email_not_confirmed')) {
+      return const AppError(
+        kind: AppErrorKind.auth,
+        arbKey: 'auth_email_not_confirmed',
+      );
+    }
+    if (code.contains('too_many') ||
+        code.contains('rate_limit') ||
+        code.contains('over_')) {
+      return const AppError(
+        kind: AppErrorKind.auth,
+        arbKey: 'auth_too_many_attempts',
+      );
+    }
     if (code.contains('invalid') || code.contains('expired')) {
       return AppError.sessionExpired();
     }

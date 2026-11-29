@@ -247,6 +247,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الإعدادات'**
   String get settings_title;
+
+  /// No description provided for @auth_biometric_prompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّد هويتك لفتح التطبيق'**
+  String get auth_biometric_prompt;
+
+  /// No description provided for @auth_biometric_unlock.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح بالبصمة أو الوجه'**
+  String get auth_biometric_unlock;
+
+  /// No description provided for @auth_email.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get auth_email;
+
+  /// No description provided for @auth_email_not_confirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد ده لسه مش مؤكَّد — فعّله من رسالة التأكيد'**
+  String get auth_email_not_confirmed;
+
+  /// No description provided for @auth_forgot_password.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور؟'**
+  String get auth_forgot_password;
+
+  /// No description provided for @auth_invalid_credentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الدخول غلط — اتأكد من البريد وكلمة المرور'**
+  String get auth_invalid_credentials;
+
+  /// No description provided for @auth_not_owner.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب ده مش حساب المالك — التطبيق ده للمالك بس'**
+  String get auth_not_owner;
+
+  /// No description provided for @auth_password.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get auth_password;
+
+  /// No description provided for @auth_pin_confirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّد الـ PIN'**
+  String get auth_pin_confirm;
+
+  /// No description provided for @auth_pin_set.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيّن PIN للقفل'**
+  String get auth_pin_set;
+
+  /// No description provided for @auth_pin_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل التطبيق'**
+  String get auth_pin_title;
+
+  /// No description provided for @auth_pin_wrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـ PIN غلط — حاول تاني'**
+  String get auth_pin_wrong;
+
+  /// No description provided for @auth_reset_password.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تعيين كلمة المرور'**
+  String get auth_reset_password;
+
+  /// No description provided for @auth_reset_sent.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعتنا رابط إعادة التعيين لبريدك'**
+  String get auth_reset_sent;
+
+  /// No description provided for @auth_sign_in.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get auth_sign_in;
+
+  /// No description provided for @auth_sign_out.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get auth_sign_out;
+
+  /// No description provided for @auth_too_many_attempts.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كتير — استنى شوية وحاول تاني'**
+  String get auth_too_many_attempts;
+
+  /// No description provided for @auth_unlock.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح'**
+  String get auth_unlock;
+
+  /// No description provided for @auth_welcome_back.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلًا برجوعك يا مالك'**
+  String get auth_welcome_back;
 }
 
 class _AppLocalizationsDelegate
