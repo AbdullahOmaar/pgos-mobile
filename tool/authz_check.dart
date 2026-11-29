@@ -6,6 +6,11 @@ import 'dart:io';
 ///   AUTHZ_EMAIL=pgos-authz-<ts>@example.com AUTHZ_PASSWORD=<عشوائي> \
 ///   dart run tool/authz_check.dart
 ///
+/// تقسيم التشغيلة (قرار مدير — مهلة الـ600ث): AUTHZ_FROM/AUTHZ_TO
+/// (1-based ضمن ترتيب _displayedTables) — الافتراضي الكل (1–32).
+/// التشغيلة المقسومة المعتادة: 1–16 ثم 17–32 بنفس المستخدم المؤقت
+/// (يُنشأ في الأولى ويُحذف بعد التانية بالقراءة الراجعة).
+///
 /// تنشئ حسابًا مؤقتًا غير-مالك (التسجيل مفتوح في مشروع الديمو)،
 /// تسجّل دخوله، وتتحقق أن كل جدول معروض في التطبيق يرجع صفر صفوف،
 /// وأن anon بلا جلسة يُرفَض (401)، وأن `pgos_owner_uid()` ≠ المستخدم.
@@ -158,6 +163,11 @@ Future<void> main() async {
   var failures = 0;
   var skips = 0;
 
+  // نطاق الجداول لهذه التشغيلة (1-based ضمن ترتيب _displayedTables).
+  final from = int.tryParse(Platform.environment['AUTHZ_FROM'] ?? '') ?? 1;
+  final to = int.tryParse(Platform.environment['AUTHZ_TO'] ?? '') ??
+      _displayedTables.length;
+
   // 1) حساب مؤقت غير-مالك. لو التسجيل رجّع 504 بعد إنشاء المستخدم
   // فعلًا، الدخول بنفس البيانات ينجح — فالدخول هو البديل.
   Map<String, dynamic>? sessionJson;
@@ -212,7 +222,10 @@ Future<void> main() async {
   }
 
   // 3) كل جدول معروض = صفر صفوف لجلسة غير-مالك.
+  var tableIndex = 0;
   for (final entry in _displayedTables.entries) {
+    tableIndex++;
+    if (tableIndex < from || tableIndex > to) continue;
     final table = entry.key;
     final column = entry.value;
     final (status, body) = await http.call(
@@ -252,7 +265,7 @@ Future<void> main() async {
   }
 
   stdout.writeln(
-    'authz_check: انتهى — فشل=$failures، متخطّى=$skips، '
+    'authz_check: انتهى (جداول $from–$to) — فشل=$failures، متخطّى=$skips، '
     'المستخدم المؤقت=$userId (يُحذف عبر Management API).',
   );
   exit(failures == 0 ? 0 : 1);
