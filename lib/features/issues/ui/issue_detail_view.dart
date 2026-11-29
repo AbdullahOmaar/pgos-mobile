@@ -5,6 +5,8 @@ import 'package:pgos/core/ui/data_state_view.dart';
 import 'package:pgos/core/ui/format.dart';
 import 'package:pgos/core/widgets/entity_card.dart';
 import 'package:pgos/core/widgets/status_chip.dart';
+import 'package:pgos/core/data/providers.dart';
+import 'package:pgos/features/actions/ui/action_button.dart';
 import 'package:pgos/features/issues/domain/models/issue.dart';
 import 'package:pgos/features/issues/ui/issues_providers.dart';
 import 'package:pgos/l10n/app_localizations.dart';
@@ -19,6 +21,7 @@ class IssueDetailView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final async = ref.watch(issueDetailProvider(identifier));
+    final actionsAvailability = ref.watch(actionsAvailabilityProvider);
     return Scaffold(
       appBar: AppBar(title: Text(identifier)),
       body: UiStateView<IssueDetailData>(
@@ -52,6 +55,15 @@ class IssueDetailView extends ConsumerWidget {
                   if (issue.completedAt != null)
                     formatDate(issue.completedAt!),
                 ],
+              ),
+              const SizedBox(height: 16),
+              ActionButton(
+                icon: Icons.swap_horiz_outlined,
+                label: l10n.actions_change_issue_status,
+                available: actionsAvailability.changeIssueStatus,
+                // يُربط بمنتقي الحالة لما يتنشر pgos_change_issue_status
+                // خادميًا — طول ما التوفر false الزر معطّل «قريبًا» (P2-T2).
+                onPressed: null,
               ),
               const SizedBox(height: 24),
               Text(

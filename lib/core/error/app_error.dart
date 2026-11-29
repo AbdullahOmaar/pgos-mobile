@@ -9,6 +9,7 @@ enum AppErrorKind {
   conflict,
   validation,
   sync,
+  unavailable,
   unknown,
 }
 
@@ -40,6 +41,13 @@ class AppError implements Exception {
   factory AppError.sessionExpired() => const AppError(
         kind: AppErrorKind.auth,
         arbKey: 'common_session_expired',
+      );
+
+  /// فعل/فيتشر غير منشور خادميًا بعد (مثلًا RPC غير موجود) — يُعرض
+  /// كحالة «قريبًا» مصممة، لا خطأ خام أبدًا (P2-T2 + أمر مالك 2026-11-26).
+  factory AppError.notAvailable() => const AppError(
+        kind: AppErrorKind.unavailable,
+        arbKey: 'actions_not_available',
       );
 
   /// التعيين من كود Postgres — عقود §5.

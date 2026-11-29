@@ -3,6 +3,8 @@ import 'package:pgos/core/data/app_database.dart';
 import 'package:pgos/core/data/local_cache_service.dart';
 import 'package:pgos/core/data/secure_storage_service.dart';
 import 'package:pgos/core/data/supabase_service.dart';
+import 'package:pgos/features/actions/data/actions_availability.dart';
+import 'package:pgos/features/actions/data/actions_repository.dart';
 import 'package:pgos/features/dashboard/data/dashboard_repository.dart';
 import 'package:pgos/features/environments/data/environments_repository.dart';
 import 'package:pgos/features/issues/data/issues_repository.dart';
@@ -70,4 +72,15 @@ final testingRepositoryProvider = Provider<TestingRepository>((ref) {
     ref.watch(supabaseServiceProvider),
     ref.watch(localCacheServiceProvider),
   );
+});
+
+/// أفعال فيز 2 (P2-T2): الريبو مسجل وجاهز، لكن الواجهة لا تستدعيه
+/// طول ما التوفر false — الـRPCs مش منشورة خادميًا بعد (تحقق حي
+/// 2026-11-29: الدالة الوحيدة pgos_owner_uid).
+final actionsRepositoryProvider = Provider<ActionsRepository>((ref) {
+  return RpcActionsRepository(ref.watch(supabaseServiceProvider));
+});
+
+final actionsAvailabilityProvider = Provider<ActionsAvailability>((ref) {
+  return const ActionsAvailability();
 });

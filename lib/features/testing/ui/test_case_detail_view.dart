@@ -5,8 +5,10 @@ import 'package:pgos/core/ui/async_state.dart';
 import 'package:pgos/core/ui/data_state_view.dart';
 import 'package:pgos/core/ui/format.dart';
 import 'package:pgos/core/ui/testing_label.dart';
+import 'package:pgos/core/data/providers.dart';
 import 'package:pgos/core/widgets/entity_card.dart';
 import 'package:pgos/core/widgets/status_chip.dart';
+import 'package:pgos/features/actions/ui/action_button.dart';
 import 'package:pgos/features/testing/domain/models/testing.dart';
 import 'package:pgos/features/testing/ui/testing_providers.dart';
 import 'package:pgos/l10n/app_localizations.dart';
@@ -31,6 +33,7 @@ class _TestCaseDetailViewState extends ConsumerState<TestCaseDetailView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final async = ref.watch(testCaseProvider(widget.caseId));
+    final actionsAvailability = ref.watch(actionsAvailabilityProvider);
     return Scaffold(
       appBar: AppBar(title: Text(widget.caseId)),
       body: UiStateView<PgosTestCase?>(
@@ -58,6 +61,15 @@ class _TestCaseDetailViewState extends ConsumerState<TestCaseDetailView> {
                   l10n.testing_source(testCase.source),
                   formatDate(testCase.updatedAt),
                 ],
+              ),
+              const SizedBox(height: 16),
+              ActionButton(
+                icon: Icons.fact_check_outlined,
+                label: l10n.actions_record_test_result,
+                available: actionsAvailability.recordTestResult,
+                // يُربط بمنتقي النتيجة لما يتنشر pgos_record_test_result
+                // خادميًا — طول ما التوفر false الزر معطّل «قريبًا» (P2-T2).
+                onPressed: null,
               ),
               const SizedBox(height: 24),
               Text(

@@ -8,6 +8,8 @@ import 'package:pgos/core/widgets/entity_card.dart';
 import 'package:pgos/core/widgets/freshness_badge.dart';
 import 'package:pgos/core/widgets/kpi_card.dart';
 import 'package:pgos/core/widgets/status_chip.dart';
+import 'package:pgos/core/data/providers.dart';
+import 'package:pgos/features/actions/ui/action_button.dart';
 import 'package:pgos/features/dashboard/ui/home_providers.dart';
 import 'package:pgos/l10n/app_localizations.dart';
 
@@ -46,6 +48,7 @@ class _HomeBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final kpis = data.kpis;
+    final actionsAvailability = ref.watch(actionsAvailabilityProvider);
     return RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(homeDataProvider);
@@ -166,10 +169,27 @@ class _HomeBody extends ConsumerWidget {
           else
             for (final alert in data.alerts)
               Card(
-                child: ListTile(
-                  leading: const Icon(Icons.warning_amber_outlined),
-                  title: Text(alert.message),
-                  subtitle: Text(formatDate(alert.createdAt)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    ListTile(
+                      leading: const Icon(Icons.warning_amber_outlined),
+                      title: Text(alert.message),
+                      subtitle: Text(formatDate(alert.createdAt)),
+                    ),
+                    Padding(
+                      padding:
+                          const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
+                      child: ActionButton(
+                        icon: Icons.check_circle_outline,
+                        label: l10n.actions_resolve_guard_alert,
+                        available: actionsAvailability.resolveGuardAlert,
+                        // يُربط بتأكيد الحل لما يتنشر pgos_resolve_guard_alert
+                        // خادميًا — طول ما التوفر false الزر معطّل «قريبًا».
+                        onPressed: null,
+                      ),
+                    ),
+                  ],
                 ),
               ),
         ],

@@ -480,4 +480,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testing_inactive => 'Inactive';
+
+  @override
+  String get actions_change_issue_status => 'Change issue status';
+
+  @override
+  String get actions_record_test_result => 'Record test result';
+
+  @override
+  String get actions_close_defect => 'Close defect';
+
+  @override
+  String get actions_resolve_guard_alert => 'Resolve alert';
+
+  @override
+  String get actions_close_defect_evidence_note =>
+      'Closing requires merge evidence: the PR number and the merge commit in the same step';
+
+  @override
+  String get actions_not_available => 'This action is not available yet';
 }

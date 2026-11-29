@@ -147,5 +147,11 @@
   "testing_closed": "أُغلق: {value}",
   "testing_evidence": "الدليل",
   "testing_active": "نشط",
-  "testing_inactive": "غير نشط"
+  "testing_inactive": "غير نشط",
+  "actions_change_issue_status": "تغيير حالة البند",
+  "actions_record_test_result": "تسجيل نتيجة اختبار",
+  "actions_close_defect": "إقفال العيب",
+  "actions_resolve_guard_alert": "حل التنبيه",
+  "actions_close_defect_evidence_note": "الإقفال يتطلب دليل دمج إلزاميًا: رقم الـPR وكوميت الدمج في نفس الخطوة",
+  "actions_not_available": "هذا الإجراء غير متاح بعد"
 }

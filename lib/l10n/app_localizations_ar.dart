@@ -475,4 +475,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get testing_inactive => 'غير نشط';
+
+  @override
+  String get actions_change_issue_status => 'تغيير حالة البند';
+
+  @override
+  String get actions_record_test_result => 'تسجيل نتيجة اختبار';
+
+  @override
+  String get actions_close_defect => 'إقفال العيب';
+
+  @override
+  String get actions_resolve_guard_alert => 'حل التنبيه';
+
+  @override
+  String get actions_close_defect_evidence_note =>
+      'الإقفال يتطلب دليل دمج إلزاميًا: رقم الـPR وكوميت الدمج في نفس الخطوة';
+
+  @override
+  String get actions_not_available => 'هذا الإجراء غير متاح بعد';
 }

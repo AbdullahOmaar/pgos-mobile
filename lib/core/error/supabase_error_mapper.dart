@@ -13,6 +13,11 @@ AppError mapSupabaseError(Object error) {
   }
   if (error is PostgrestException) {
     final code = error.code ?? '';
+    // دالة RPC غير منشورة خادميًا (PostgREST ‏PGRST202 / ‏Postgres ‏42883)
+    // = فعل غير متاح — حالة «قريبًا» مصممة، لا خطأ خام (P2-T2).
+    if (code == 'PGRST202' || code == '42883') {
+      return AppError.notAvailable();
+    }
     if (code == '23505' || code == '42501') {
       return AppError.fromPostgresCode(code);
     }

@@ -967,6 +967,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'غير نشط'**
   String get testing_inactive;
+
+  /// No description provided for @actions_change_issue_status.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير حالة البند'**
+  String get actions_change_issue_status;
+
+  /// No description provided for @actions_record_test_result.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل نتيجة اختبار'**
+  String get actions_record_test_result;
+
+  /// No description provided for @actions_close_defect.
+  ///
+  /// In ar, this message translates to:
+  /// **'إقفال العيب'**
+  String get actions_close_defect;
+
+  /// No description provided for @actions_resolve_guard_alert.
+  ///
+  /// In ar, this message translates to:
+  /// **'حل التنبيه'**
+  String get actions_resolve_guard_alert;
+
+  /// No description provided for @actions_close_defect_evidence_note.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإقفال يتطلب دليل دمج إلزاميًا: رقم الـPR وكوميت الدمج في نفس الخطوة'**
+  String get actions_close_defect_evidence_note;
+
+  /// No description provided for @actions_not_available.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الإجراء غير متاح بعد'**
+  String get actions_not_available;
 }
 
 class _AppLocalizationsDelegate

@@ -97,8 +97,10 @@ void main() {
     expect(find.text('البنود'), findsOneWidget);
     expect(find.text('الاختبار'), findsOneWidget);
     expect(find.text('المزيد'), findsOneWidget);
-    // الرئيسية شاشة حقيقية (P1-T6) — بلا «قريبًا» هنا.
-    expect(find.text('قريبًا'), findsNothing);
+    // الرئيسية شاشة حقيقية (P1-T6) — و«قريبًا» واحدة بس: حالة فعل
+    // حل تنبيه الحارس المصممة (P2-T2 — الـRPC غير منشور خادميًا).
+    expect(find.text('حل التنبيه'), findsOneWidget);
+    expect(find.text('قريبًا'), findsOneWidget);
     // بطاقة الشركة تحت الطي في سطح الاختبار الافتراضي (600px) — السطح
     // الطويل يبنيها (ListView كسول)، بلا تمرير.
     expect(find.text('الشركة ككل'), findsOneWidget);

@@ -4,7 +4,9 @@ import 'package:pgos/core/ui/async_state.dart';
 import 'package:pgos/core/ui/data_state_view.dart';
 import 'package:pgos/core/ui/format.dart';
 import 'package:pgos/core/ui/testing_label.dart';
+import 'package:pgos/core/data/providers.dart';
 import 'package:pgos/core/widgets/entity_card.dart';
+import 'package:pgos/features/actions/ui/action_button.dart';
 import 'package:pgos/features/testing/domain/models/testing.dart';
 import 'package:pgos/features/testing/ui/testing_providers.dart';
 import 'package:pgos/l10n/app_localizations.dart';
@@ -19,6 +21,7 @@ class TestDefectDetailView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final async = ref.watch(testDefectProvider(defectId));
+    final actionsAvailability = ref.watch(actionsAvailabilityProvider);
     return Scaffold(
       appBar: AppBar(title: Text(defectId)),
       body: UiStateView<PgosDefect?>(
@@ -47,6 +50,16 @@ class TestDefectDetailView extends ConsumerWidget {
                   if (defect.closedAt != null)
                     l10n.testing_closed(formatDate(defect.closedAt!)),
                 ],
+              ),
+              const SizedBox(height: 16),
+              ActionButton(
+                icon: Icons.verified_outlined,
+                label: l10n.actions_close_defect,
+                available: actionsAvailability.closeDefect,
+                note: l10n.actions_close_defect_evidence_note,
+                // يُربط بنموذج دليل الدمج لما يتنشر pgos_close_defect
+                // خادميًا — طول ما التوفر false الزر معطّل «قريبًا» (P2-T2).
+                onPressed: null,
               ),
               if (defect.evidenceUrl != null) ...<Widget>[
                 const SizedBox(height: 24),

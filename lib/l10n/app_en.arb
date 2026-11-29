@@ -147,5 +147,11 @@
   "testing_closed": "Closed: {value}",
   "testing_evidence": "Evidence",
   "testing_active": "Active",
-  "testing_inactive": "Inactive"
+  "testing_inactive": "Inactive",
+  "actions_change_issue_status": "Change issue status",
+  "actions_record_test_result": "Record test result",
+  "actions_close_defect": "Close defect",
+  "actions_resolve_guard_alert": "Resolve alert",
+  "actions_close_defect_evidence_note": "Closing requires merge evidence: the PR number and the merge commit in the same step",
+  "actions_not_available": "This action is not available yet"
 }
