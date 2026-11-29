@@ -89,6 +89,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_title => 'Settings';
 
   @override
+  String get settings_account => 'Account';
+
+  @override
+  String get settings_owner_badge => 'Owner';
+
+  @override
+  String get settings_security => 'Security';
+
+  @override
+  String get settings_pin_status_set => 'PIN is set';
+
+  @override
+  String get settings_pin_status_not_set => 'No PIN set';
+
+  @override
+  String get settings_pin_action_set => 'Set PIN';
+
+  @override
+  String get settings_pin_action_change => 'Change PIN';
+
+  @override
+  String settings_lock_timeout(Object seconds) {
+    return 'Lock timeout: $seconds seconds';
+  }
+
+  @override
+  String get settings_pin_invalid => 'PIN must be 4 to 6 digits';
+
+  @override
+  String get settings_pin_mismatch => 'PIN and confirmation do not match';
+
+  @override
+  String get settings_pin_saved => 'PIN saved';
+
+  @override
+  String get settings_save => 'Save';
+
+  @override
+  String get settings_cancel => 'Cancel';
+
+  @override
+  String get settings_language_ar => 'العربية';
+
+  @override
+  String get settings_language_en => 'English';
+
+  @override
+  String get settings_devices => 'Registered devices';
+
+  @override
+  String get settings_devices_empty => 'No registered devices';
+
+  @override
+  String get settings_device_revoked => 'Revoked';
+
+  @override
+  String settings_device_registered(Object value) {
+    return 'Registered: $value';
+  }
+
+  @override
+  String settings_device_last_open(Object value) {
+    return 'Last opened: $value';
+  }
+
+  @override
+  String get settings_device_not_opened => 'Not opened yet';
+
+  @override
+  String get settings_about => 'About';
+
+  @override
+  String settings_flavor(Object value) {
+    return 'Environment: $value';
+  }
+
+  @override
+  String get settings_connection => 'Connection';
+
+  @override
+  String get settings_configured => 'Configured';
+
+  @override
+  String get settings_not_configured => 'Not configured';
+
+  @override
   String get auth_biometric_prompt => 'Confirm your identity to unlock the app';
 
   @override

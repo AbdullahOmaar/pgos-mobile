@@ -248,6 +248,162 @@ abstract class AppLocalizations {
   /// **'الإعدادات'**
   String get settings_title;
 
+  /// No description provided for @settings_account.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get settings_account;
+
+  /// No description provided for @settings_owner_badge.
+  ///
+  /// In ar, this message translates to:
+  /// **'مالك'**
+  String get settings_owner_badge;
+
+  /// No description provided for @settings_security.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأمان'**
+  String get settings_security;
+
+  /// No description provided for @settings_pin_status_set.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـ PIN مضبوط'**
+  String get settings_pin_status_set;
+
+  /// No description provided for @settings_pin_status_not_set.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـ PIN مش مضبوط'**
+  String get settings_pin_status_not_set;
+
+  /// No description provided for @settings_pin_action_set.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد الـ PIN'**
+  String get settings_pin_action_set;
+
+  /// No description provided for @settings_pin_action_change.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير الـ PIN'**
+  String get settings_pin_action_change;
+
+  /// No description provided for @settings_lock_timeout.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهلة القفل: {seconds} ثانية'**
+  String settings_lock_timeout(Object seconds);
+
+  /// No description provided for @settings_pin_invalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـ PIN لازم يكون من 4 لـ 6 أرقام'**
+  String get settings_pin_invalid;
+
+  /// No description provided for @settings_pin_mismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـ PIN والتأكيد مش متطابقين'**
+  String get settings_pin_mismatch;
+
+  /// No description provided for @settings_pin_saved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحفظ الـ PIN'**
+  String get settings_pin_saved;
+
+  /// No description provided for @settings_save.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get settings_save;
+
+  /// No description provided for @settings_cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get settings_cancel;
+
+  /// No description provided for @settings_language_ar.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get settings_language_ar;
+
+  /// No description provided for @settings_language_en.
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get settings_language_en;
+
+  /// No description provided for @settings_devices.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجهزة المسجلة'**
+  String get settings_devices;
+
+  /// No description provided for @settings_devices_empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أجهزة مسجلة'**
+  String get settings_devices_empty;
+
+  /// No description provided for @settings_device_revoked.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغي'**
+  String get settings_device_revoked;
+
+  /// No description provided for @settings_device_registered.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل: {value}'**
+  String settings_device_registered(Object value);
+
+  /// No description provided for @settings_device_last_open.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر فتح: {value}'**
+  String settings_device_last_open(Object value);
+
+  /// No description provided for @settings_device_not_opened.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُفتح بعد'**
+  String get settings_device_not_opened;
+
+  /// No description provided for @settings_about.
+  ///
+  /// In ar, this message translates to:
+  /// **'حول'**
+  String get settings_about;
+
+  /// No description provided for @settings_flavor.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيئة: {value}'**
+  String settings_flavor(Object value);
+
+  /// No description provided for @settings_connection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال'**
+  String get settings_connection;
+
+  /// No description provided for @settings_configured.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهيأ'**
+  String get settings_configured;
+
+  /// No description provided for @settings_not_configured.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مهيأ'**
+  String get settings_not_configured;
+
   /// No description provided for @auth_biometric_prompt.
   ///
   /// In ar, this message translates to:

@@ -86,6 +86,92 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings_title => 'الإعدادات';
 
   @override
+  String get settings_account => 'الحساب';
+
+  @override
+  String get settings_owner_badge => 'مالك';
+
+  @override
+  String get settings_security => 'الأمان';
+
+  @override
+  String get settings_pin_status_set => 'الـ PIN مضبوط';
+
+  @override
+  String get settings_pin_status_not_set => 'الـ PIN مش مضبوط';
+
+  @override
+  String get settings_pin_action_set => 'إعداد الـ PIN';
+
+  @override
+  String get settings_pin_action_change => 'تغيير الـ PIN';
+
+  @override
+  String settings_lock_timeout(Object seconds) {
+    return 'مهلة القفل: $seconds ثانية';
+  }
+
+  @override
+  String get settings_pin_invalid => 'الـ PIN لازم يكون من 4 لـ 6 أرقام';
+
+  @override
+  String get settings_pin_mismatch => 'الـ PIN والتأكيد مش متطابقين';
+
+  @override
+  String get settings_pin_saved => 'اتحفظ الـ PIN';
+
+  @override
+  String get settings_save => 'حفظ';
+
+  @override
+  String get settings_cancel => 'إلغاء';
+
+  @override
+  String get settings_language_ar => 'العربية';
+
+  @override
+  String get settings_language_en => 'English';
+
+  @override
+  String get settings_devices => 'الأجهزة المسجلة';
+
+  @override
+  String get settings_devices_empty => 'لا أجهزة مسجلة';
+
+  @override
+  String get settings_device_revoked => 'ملغي';
+
+  @override
+  String settings_device_registered(Object value) {
+    return 'التسجيل: $value';
+  }
+
+  @override
+  String settings_device_last_open(Object value) {
+    return 'آخر فتح: $value';
+  }
+
+  @override
+  String get settings_device_not_opened => 'لم يُفتح بعد';
+
+  @override
+  String get settings_about => 'حول';
+
+  @override
+  String settings_flavor(Object value) {
+    return 'البيئة: $value';
+  }
+
+  @override
+  String get settings_connection => 'الاتصال';
+
+  @override
+  String get settings_configured => 'مهيأ';
+
+  @override
+  String get settings_not_configured => 'غير مهيأ';
+
+  @override
   String get auth_biometric_prompt => 'أكّد هويتك لفتح التطبيق';
 
   @override

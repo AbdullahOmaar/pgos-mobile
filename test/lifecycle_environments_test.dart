@@ -43,14 +43,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('المزيد: روابط حقيقية + إعدادات قريبًا + سطر إصدار', (
+  testWidgets('المزيد: روابط حقيقية + إعدادات حقيقية + سطر إصدار', (
     WidgetTester tester,
   ) async {
     await pumpScreen(tester, const MoreView());
     expect(find.text('دورة الحياة'), findsOneWidget);
     expect(find.text('البيئات'), findsOneWidget);
     expect(find.text('الإعدادات'), findsOneWidget);
-    expect(find.text('قريبًا'), findsOneWidget);
+    // من P2-T5: الإعدادات شاشة حقيقية — مفيش «قريبًا» في «المزيد» خالص.
+    expect(find.text('قريبًا'), findsNothing);
     expect(find.text('عن التطبيق'), findsOneWidget);
     expect(find.text('تسجيل الخروج'), findsOneWidget);
     expect(find.textContaining('الإصدار'), findsOneWidget);

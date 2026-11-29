@@ -20,6 +20,8 @@ import 'package:pgos/features/projects/data/fake/fake_projects_repository.dart';
 import 'package:pgos/features/records/data/fake/fake_records_repository.dart';
 import 'package:pgos/features/records/data/records_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
+import 'package:pgos/features/settings/data/devices_repository.dart';
+import 'package:pgos/features/settings/data/fake/fake_devices_repository.dart';
 import 'package:pgos/features/testing/data/fake/fake_testing_repository.dart';
 import 'package:pgos/features/testing/data/testing_repository.dart';
 import 'package:pgos/l10n/app_localizations.dart';
@@ -38,6 +40,7 @@ Future<void> pumpScreen(
   NotificationsRepository? notifications,
   OrgRepository? org,
   RecordsRepository? records,
+  DevicesRepository? devices,
 }) async {
   // سطح 375px بعرض الهاتف وارتفاع يكفي كل المحتوى (ListView كسول:
   // ما تحت الطي لا يُبنى أصلًا في اختبار 600px الافتراضي).
@@ -74,6 +77,9 @@ Future<void> pumpScreen(
         ),
         recordsRepositoryProvider.overrideWithValue(
           records ?? FakeRecordsRepository(),
+        ),
+        devicesRepositoryProvider.overrideWithValue(
+          devices ?? const FakeDevicesRepository(),
         ),
       ],
       child: MaterialApp(

@@ -14,6 +14,7 @@ import 'package:pgos/features/notifications/data/notifications_repository.dart';
 import 'package:pgos/features/org/data/org_repository.dart';
 import 'package:pgos/features/projects/data/projects_repository.dart';
 import 'package:pgos/features/records/data/records_repository.dart';
+import 'package:pgos/features/settings/data/devices_repository.dart';
 import 'package:pgos/features/testing/data/testing_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -106,6 +107,14 @@ final orgRepositoryProvider = Provider<OrgRepository>((ref) {
 
 final recordsRepositoryProvider = Provider<RecordsRepository>((ref) {
   return SupabaseRecordsRepository(
+    ref.watch(supabaseServiceProvider),
+    ref.watch(localCacheServiceProvider),
+  );
+});
+
+/// الأجهزة المسجلة (P2-T5) — قراءة فقط لشاشة الإعدادات.
+final devicesRepositoryProvider = Provider<DevicesRepository>((ref) {
+  return SupabaseDevicesRepository(
     ref.watch(supabaseServiceProvider),
     ref.watch(localCacheServiceProvider),
   );

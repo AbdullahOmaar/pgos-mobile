@@ -15,6 +15,7 @@ import 'package:pgos/features/org/ui/org_view.dart';
 import 'package:pgos/features/projects/ui/project_detail_view.dart';
 import 'package:pgos/features/records/ui/decision_detail_view.dart';
 import 'package:pgos/features/records/ui/records_view.dart';
+import 'package:pgos/features/settings/ui/settings_view.dart';
 import 'package:pgos/features/projects/ui/projects_view.dart';
 import 'package:pgos/features/testing/ui/test_case_detail_view.dart';
 import 'package:pgos/features/testing/ui/test_cases_view.dart';
@@ -128,6 +129,11 @@ GoRouter buildAppRouter(
       path: '/notifications',
       builder: (BuildContext context, GoRouterState state) =>
           const NotificationsView(),
+    ),
+    GoRoute(
+      path: '/settings',
+      builder: (BuildContext context, GoRouterState state) =>
+          const SettingsView(),
     ),
     GoRoute(
       path: '/org',

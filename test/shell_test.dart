@@ -152,7 +152,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('دورة الحياة'), findsOneWidget);
     expect(find.text('البيئات'), findsOneWidget);
-    // «قريبًا» الوحيدة الباقية في التطبيق كله: صف الإعدادات (P2-T5).
-    expect(find.text('قريبًا'), findsOneWidget);
+    expect(find.text('الإعدادات'), findsOneWidget);
+    // من P2-T5: مفيش أي «قريبًا» في «المزيد» إطلاقًا — صف الإعدادات
+    // (آخر صف نايم) بقى شاشة حقيقية.
+    expect(find.text('قريبًا'), findsNothing);
   });
 }
